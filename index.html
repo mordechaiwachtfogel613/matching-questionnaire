@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Matching Questionnaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1019);--ink:light-dark(#2a1522,#f8ecf2);--mut:light-dark(#6d5563,#c9aebd);--line:light-dark(#dccbd4,#5a3c4d);--ac:light-dark(#6b2c4f,#f0a9c8);--on:light-dark(#fff,#2a1020);--pick:light-dark(#fbe6ef,#48213a);--why:light-dark(#5a2342,#34152a);--no:light-dark(#5b6573,#aab6c6);--ok:light-dark(#1c6b48,#7fd3ab);--warn:light-dark(#8a5200,#f0bd6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}:focus-visible{outline:3px solid #d9709b;outline-offset:2px}h1:focus{outline:0}[hidden]{display:none!important}
+.in{width:100%;max-width:760px;margin:0 auto;padding:0 20px}.wide{max-width:1040px}
+nav{background:var(--why)}nav div{display:flex;gap:4px;overflow-x:auto}nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;color:#fff;min-height:54px;padding:0 14px;opacity:.8}nav button[aria-current=page]{opacity:1;font-weight:700;border-color:#ffb3cd}
+#note{background:var(--pick);padding:10px 0}#note:empty{display:none}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:28px 0 8px;text-wrap:balance}h2{font-size:22px;margin:32px 0 10px}h3{font-size:17px;margin:20px 0 4px}p{margin:0 0 12px;max-width:66ch}.mut{color:var(--mut)}.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:light-dark(#a22525,#ff9d9d)}
+.btn{background:var(--ac);color:var(--on);border:1.5px solid var(--ac);border-radius:12px;min-height:48px;padding:0 22px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none}.btn.q{background:none;color:var(--ac)}.btn.s{min-height:44px;padding:0 14px;font-size:15px}.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.lnk{background:none;border:0;min-height:44px;padding:0 4px;color:var(--ac);font-weight:500}
+input,select{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:0 12px;font-size:16px;max-width:100%}label{display:block;font-weight:500;margin:12px 0}label input{display:block;width:100%;margin-top:4px;font-weight:400}.two{display:flex;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.chips button{background:none;border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:0 16px}.chips [aria-pressed=true]{background:var(--pick);border-color:var(--ac);font-weight:500}
+.top{display:flex;align-items:center;gap:14px;min-height:64px}.bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.say{font-size:clamp(25px,4.6vw,34px);font-weight:700;line-height:1.3;text-align:center;margin:22px auto 24px;max-width:20em}
+.opts{display:grid;gap:10px;max-width:600px;margin:0 auto 30px}.opts button{background:none;border:1.5px solid var(--line);border-radius:12px;min-height:56px;padding:12px 18px;text-align:start;font-size:18px;line-height:1.35}.opts button:hover{border-color:var(--ac)}.opts button[aria-checked=true]{background:var(--pick);border-color:var(--ac);font-weight:500}
+.why{background:var(--why);color:#fff;padding:26px 0 40px}.why h2{margin:0 0 8px;color:#fff}.why dl{margin:14px 0 0}.why dt{font-weight:500}.why dd{margin:0 0 10px;color:#f4dde7}.why a{color:#fff}.why td{border-color:#ffffff38}.why td+td{color:#f4dde7;width:46%}.why .lnk{color:#fff;text-decoration:underline}
+details{border:1.5px solid var(--line);border-radius:12px;margin:10px 0}summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px 16px;cursor:pointer;min-height:52px}summary b{flex:1;min-width:170px}summary .sc{font-size:20px;font-weight:700}.bd{padding:0 16px 14px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:start;vertical-align:top;padding:9px 6px;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}.num{white-space:nowrap;font-variant-numeric:tabular-nums}.m b{display:block}.hi .num{color:var(--ok);font-weight:700}.lo .num{color:var(--warn);font-weight:700}
+.big{display:flex;flex-wrap:wrap;gap:14px 40px;margin:14px 0}.big div b{display:block;font-size:34px;line-height:1.1}
+@media(max-width:600px){table{font-size:15px}.opts button{font-size:17px}}
+</style></head><body>
+<nav aria-label="Main"><div class="in wide" id="nav"></div></nav><div id="note" role="status"></div><main id="app"></main>
+<script>
+
+
+(function (root) {
+  const LINK = {
+    needs: ["marriage.com: What are my emotional needs?", 'https://www.marriage.com/quizzes/what-are-my-emotional-needs'],
+    ideal: ["marriage.com: Who is my ideal partner?", 'https://www.marriage.com/quizzes/who-is-my-ideal-partner-quiz'],
+    kind: ["marriage.com: What kind of partner are you looking for?", 'https://www.marriage.com/quizzes/what-kind-of-partner-are-you-looking-for-quiz'],
+    look: ["marriage.com: What should I look for in a partner?", 'https://www.marriage.com/quizzes/what-should-i-look-for-in-a-partner-quiz'],
+    truity: ["Truity: Which personality type is your love match?", 'https://www.truity.com/test/which-personality-type-your-love-match'],
+    love: ["Five Love Languages quiz (Jotform)", 'https://form.jotform.com/240995220135150'],
+    bond: ["Attachment style quiz (Tally)", 'https://tally.so/r/0QP0lj'],
+    rbc: ["RBC: Are you and your partner financially compatible?", 'https://www.rbcroyalbank.com/en-ca/my-money-matters/life-events/family-events/marriage/money-matchmaker-are-you-and-your-partner-financially-compatible'],
+    survey: ["SurveyMonkey: What are you looking for?", 'https://www.surveymonkey.com/r/D9Z7HLZ'],
+    collive: ["COLlive: The shidduch checklist, by shadchan Tovi Lider", 'https://collive.com/the-shidduch-checklist-14-characteristics-to-choose-from/'],
+    hidabroot: ["Hidabroot (Hebrew): Ten traits to look for in a spouse", 'https://www.hidabroot.org/article/1126133'],
+    message: ["Psychology Junkie: What each Enneagram type longs to hear", 'https://psychologyjunkie.com/?p=15059'],
+    elite: ["Elite Daily: What each Enneagram type needs from a partner", 'https://elitedaily.com/p/heres-what-you-need-most-from-a-partner-based-on-your-enneagram-type-34256219'],
+    berman: ["Dr. Laura Berman: How to love each Enneagram type", 'https://drlauraberman.com/?p=6765'],
+    inst: ["EnneagramTest: The three instincts", 'https://enneagramtest.com/blog/instinctual-variants'],
+  };
+  const LIST = [
+    {"id":"hard","src":[["needs","13"],["needs","4"]],"t":"You came home after a very hard day. What would help you most from your [husband|wife]?","o":[{"t":"To listen to me all the way through","k":{"n_feel":1,"ft":1,"ei":0.5,"l_time":0.5,"e4":0.5}},{"t":"To think through a solution with me","k":{"n_fix":1,"ft":-1}},{"t":"To say something warm to me","k":{"n_feel":0.5,"l_words":1,"ft":0.5,"anx":0.5}},{"t":"To take care of the house and let me rest","k":{"n_calm":0.5,"l_deeds":1,"sp":0.5}},{"t":"To give me a little time alone","k":{"n_space":1,"ei":-1,"avo":0.5,"e5":0.5}}],"from":"How you like to be comforted after a bad day, and what support you want when there is a problem.","why":"What helps a person on a hard day shows what kind of help they need, and whether they go with the heart or the head first."},
+    {"id":"stress","src":[["ideal","12"],["needs","8"]],"t":"Something is stressing you badly. How would you want your [husband|wife] to be at that moment?","o":[{"t":"Calm. It will calm me too","k":{"n_calm":1,"e6":1}},{"t":"Feeling with me what I am going through","k":{"n_feel":1,"ft":1,"e4":0.5}},{"t":"Practical, and starting to handle it","k":{"n_fix":1,"ft":-1,"e3":0.5,"e8":0.5}},{"t":"Cheerful, reminding me it will be fine","k":{"n_calm":0.5,"e7":1,"e9":0.5}},{"t":"Letting me cope on my own","k":{"n_space":1,"e5":1,"avo":1}}],"from":"How you want your partner to react when everything is overwhelming, and what you want them to do when you are upset.","why":"Under pressure the real need comes out. It shows what a person is missing when things are hard."},
+    {"id":"insult","src":[["needs","9"]],"t":"Someone hurt you. What would you want from your [husband|wife]?","o":[{"t":"To understand how much it hurt","k":{"n_feel":1,"ft":0.5}},{"t":"To calm me down","k":{"n_calm":1}},{"t":"To help me decide what to do","k":{"n_fix":1,"ft":-0.5}},{"t":"To let me deal with it myself","k":{"n_space":1,"avo":0.5}}],"from":"What you want from your partner when a friend hurt you: to listen, to soothe, to help you think, or to stay out of it.","why":"A clean check of the hard-day need: understanding, calm, a solution or space."},
+    {"id":"silent","src":[["bond","7"],["needs","19"]],"t":"A whole day passed without a phone call from your [husband|wife]. What would you want to happen in the evening?","o":[{"t":"[He|She] tells me everything is fine between us","k":{"anx":1,"e6":0.5}},{"t":"[He|She] tells me [he|she] was thinking about me","k":{"anx":0.5,"sx":0.5,"l_words":0.5}},{"t":"We sit and tell each other about our day","k":{"ei":0.5,"l_time":0.5}},{"t":"Nothing special. Some days are like that","k":{"avo":0.5}},{"t":"I get a bit more quiet time to myself","k":{"avo":1,"ei":-1}}],"from":"What you think when your partner does not answer for a long time, and which contact during the day feels nicest.","why":"Someone who needs to hear that everything is fine needs more closeness. Someone who is happy with the quiet needs more space."},
+    {"id":"together","src":[["needs","2"],["look","9"],["bond","2"]],"t":"How much togetherness would you want in marriage?","o":[{"t":"Almost everything together","k":{"sx":1,"ax_bond":1,"anx":0.5}},{"t":"A lot together, and also time for myself","k":{}},{"t":"Each has their own world, and we meet in the evening","k":{"avo":1,"ax_hold":0.5,"n_space":0.5,"e5":0.5}},{"t":"The amount doesn't matter, only knowing [he|she] is always there for me","k":{"anx":1,"e6":0.5,"n_calm":0.5}}],"from":"How much closeness you want from your partner, how important it is to keep your private world, and how you feel in a close bond.","why":"This is the closeness and space axis. A big gap between spouses here is one of the most common difficulties."},
+    {"id":"loved","src":[["needs","14"],["love",""]],"t":"When would you feel most loved?","o":[{"t":"When [he|she] tells me how much I matter to [him|her]","k":{"l_words":1}},{"t":"When [he|she] drops everything and sits with me","k":{"l_time":1}},{"t":"When [he|she] helps me before I even ask","k":{"l_deeds":1}},{"t":"When [he|she] brings me some small thing I like","k":{"l_gifts":1}},{"t":"When [he|she] lets me be who I am","k":{"ax_hold":0.5,"n_space":0.5,"avo":0.5}}],"from":"What makes you feel most loved: closeness, help, listening or trust.","why":"This is the love language the person needs to receive. People usually also give love in the same language."},
+    {"id":"special","src":[["love","22"],["ideal","17"]],"t":"A special day of yours arrives. What would make you happiest?","o":[{"t":"A heartfelt letter from my [husband|wife]","k":{"l_words":1}},{"t":"A whole evening just for the two of us","k":{"l_time":1,"sx":0.5}},{"t":"[He|She] arranges everything, and I just enjoy","k":{"l_deeds":1}},{"t":"A gift [he|she] chose especially for me","k":{"l_gifts":1}},{"t":"Celebrating with the whole family","k":{"so":1,"ei":1}}],"from":"What you prefer on a birthday, a gift or words, and how you want your partner to celebrate a success with you.","why":"Another check of the love language, this time on a happy day rather than an ordinary one."},
+    {"id":"get","src":[["needs","1"],["ideal","2"]],"t":"What is most important for you to receive from your [husband|wife]?","o":[{"t":"Respect. Not pressuring me or deciding for me","k":{"e8":1,"e9":1,"e1":1}},{"t":"Appreciation. Seeing me and being glad in me","k":{"e2":1,"e3":1,"e4":1,"unseen":0.5}},{"t":"Security. Knowing what is going on, and having someone to rely on","k":{"e5":1,"e6":1,"e7":1}}],"from":"What matters most in a relationship: closeness, reliability, honesty or respect for independence.","why":"The Enneagram splits the nine types into three groups: those who need respect, those who need appreciation and those who need security."},
+    {"id":"idea","src":[["ideal","8"],["ideal","19"]],"t":"You have a new idea for the home. Which reaction would you want to hear?","o":[{"t":"\"Great, let's start today\"","k":{"e3":1,"e7":1,"e8":1,"k_spark":0.5}},{"t":"\"Let's check that it's right and good for everyone\"","k":{"e1":1,"e2":1,"e6":1,"k_dig":0.5}},{"t":"\"Think it over calmly, there's no pressure at all\"","k":{"e4":1,"e5":1,"e9":1}}],"from":"What support you need from your partner: help with decisions, listening or encouragement to dare.","why":"A second Enneagram split: those who move forward, those who check what is right, and those who need time to themselves."},
+    {"id":"problem","src":[["ideal","14"],["ideal","1"]],"t":"Something broke at home. Which reaction from your [husband|wife] would do you the most good?","o":[{"t":"\"Never mind, look at the good side\"","k":{"e2":1,"e7":1,"e9":1}},{"t":"\"Let's sit for a moment and solve it\"","k":{"e1":1,"e3":1,"e5":1,"ft":-0.5}},{"t":"\"That really is annoying, I'm with you\"","k":{"e4":1,"e6":1,"e8":1,"ft":0.5}}],"from":"What you value most in a partner when you disagree: composure, listening to feelings or a bit of air.","why":"A third Enneagram split: those who see the good, those who solve, and those who need someone to feel with them."},
+    {"id":"dream","src":[["ideal","9"],["ideal","13"]],"t":"What kind of home do you dream of?","o":[{"t":"A stable home where everyone gets along well","k":{"e3":1,"e6":1,"e9":1}},{"t":"A special home that always reaches for more","k":{"e1":1,"e4":1,"e7":1}},{"t":"A home where I am needed, and have something to give","k":{"e2":1,"e5":1,"e8":1}}],"from":"How you see the future with your partner: stable and orderly, a deep bond, or a life of renewal.","why":"A fourth Enneagram split: those who look for stability, those who reach for more, and those who want to be needed."},
+    {"id":"sentence","src":[["message",""],["elite",""],["berman",""]],"t":"Which sentence would you most want to hear from your [husband|wife]?","o":[{"t":"\"Even when you're wrong, I know how good you are\"","k":{"e1":1.5}},{"t":"\"You too deserve to be looked after\"","k":{"e2":1.5}},{"t":"\"You are precious to me even without the achievements\"","k":{"e3":1.5}},{"t":"\"There is no one like you, and I understand you\"","k":{"e4":1.5}},{"t":"\"Take your time, I'm not pressing\"","k":{"e5":1.5}},{"t":"\"I'm here, and you can count on me\"","k":{"e6":1.5}},{"t":"\"Life with you is happy, let's set off\"","k":{"e7":1.5}},{"t":"\"I'm on your side, even when everyone is against you\"","k":{"e8":1.5}},{"t":"\"What you want really matters to me\"","k":{"e9":1.5}}],"from":"The sources describe, for each of the nine types, which sentence they long to hear and what they need from a partner.","why":"Each sentence belongs to one type. Together with the four Enneagram questions it gives the type."},
+    {"id":"evening","src":[["ideal","18"],["kind","12"]],"t":"A free evening. What would you want to do with your [husband|wife]?","o":[{"t":"Host friends or family","k":{"ei":1,"so":1}},{"t":"Go somewhere we haven't been yet","k":{"ei":0.5,"jp":-1,"e7":0.5}},{"t":"Sit at home and talk","k":{"ei":-0.5,"sx":1,"l_time":0.5}},{"t":"Rest quietly, each with their own book","k":{"ei":-1,"avo":0.5}}],"from":"What a perfect weekend with your partner looks like: rest at home, a heart-to-heart or something new.","why":"Shows where a person gets energy from: people or quiet."},
+    {"id":"shabbat","src":[["truity","6"],["ideal","4"]],"t":"A Shabbat meal, just the two of you. What would you want to talk about?","o":[{"t":"What happened this week, with all the details","k":{"sn":1}},{"t":"An interesting idea that makes you think","k":{"sn":-1}},{"t":"What each of us is feeling","k":{"ft":1,"sx":0.5}},{"t":"Our plans going forward","k":{"jp":1,"t_achieve":0.5}},{"t":"A strengthening word of Torah","k":{"t_spirit":1}}],"from":"Whether your partner likes conversations about ideas, and how you like to spend time together: plans, deep talk or an experience.","why":"Someone who looks for details leans to S, and someone who looks for ideas leans to N."},
+    {"id":"tell","src":[["ideal","3"]],"t":"Your [husband|wife] is telling you something important. How would you want to hear it?","o":[{"t":"From the beginning, with all the details","k":{"sn":1,"k_dig":0.5}},{"t":"The general idea first","k":{"sn":-1}},{"t":"First what [he|she] is feeling","k":{"ft":1}},{"t":"Short, clear and to the point","k":{"ft":-1,"direct":0.5}}],"from":"How important communication is, and which kind: clear and logical, emotional, or understanding without many words.","why":"Shows how a person takes things in: details or big picture, feeling or facts."},
+    {"id":"decide","src":[["kind","15"],["ideal","8"]],"t":"You need to decide where to live. How would you want to decide with your [husband|wife]?","o":[{"t":"By what makes the most sense, pros and cons","k":{"ft":-1,"k_dig":0.5}},{"t":"By what will feel good to both of us","k":{"ft":1,"ax_balance":1}},{"t":"[He|She] trusts me to decide","k":{"ax_drive":1,"e8":0.5}},{"t":"[He|She] leads, and I go along with [him|her]","k":{"ax_yield":1,"jp":-0.5,"e9":0.5}}],"from":"How you make decisions together, and what support you want from your partner when deciding.","why":"Shows whether a person decides by logic or by feeling, and whom they want to lead."},
+    {"id":"guard","src":[["ideal","6"],["inst",""]],"t":"What is most important to you that your [husband|wife] takes care of?","o":[{"t":"The home, the income and health","k":{"sp":1}},{"t":"The ties with family, friends and community","k":{"so":1}},{"t":"Our time as a couple","k":{"sx":1}},{"t":"That we keep growing and moving forward","k":{"t_achieve":0.5,"t_new":0.5}}],"from":"What matters most in a lifelong bond: security, emotional depth or growth.","why":"These are the three instincts: security and home, social and community, and the one closest person."},
+    {"id":"worst","src":[["look","3"],["kind","10"],["inst",""]],"t":"Which situation would be hardest for you in marriage?","o":[{"t":"[He|She] spends and doesn't think about tomorrow","k":{"sp":1,"save":1}},{"t":"[He|She] doesn't get along with my family and friends","k":{"so":1,"save":0.5}},{"t":"[He|She] is at home, but the heart is somewhere else","k":{"sx":1,"unseen":0.5,"save":0.5}},{"t":"[He|She] decides without asking me","k":{"e8":0.5,"ax_hold":0.5,"save":0.5}}],"from":"What puts you off most in a partner: someone irresponsible, insensitive, or who thinks only of themselves.","why":"What we fear losing most shows which instinct is strong in us."},
+    {"id":"argue","src":[["ideal","1"],["ideal","11"]],"t":"You two had an argument. What would you want your [husband|wife] to do?","o":[{"t":"Talk to me about it right away","k":{"now":1,"anx":0.5}},{"t":"Let us both calm down, and talk later","k":{"now":-1,"avo":0.5}},{"t":"First listen to what I felt","k":{"direct":-1,"ft":0.5}},{"t":"Quietly say what is bothering [him|her]","k":{"direct":1,"ft":-0.5}}],"from":"How you want your partner to act in a disagreement: with logic and patience, with open feeling, or with space.","why":"Shows a person's pace in an argument. It is hard when one wants to finish at once and the other needs a break."},
+    {"id":"late","src":[["ideal","11"]],"t":"It is already late at night, and the argument is not over. What would you want?","o":[{"t":"Keep talking until we finish","k":{"now":1,"anx":0.5}},{"t":"Go to sleep, and talk tomorrow","k":{"now":-1,"avo":0.5}},{"t":"Say a kind word, and continue tomorrow","k":{"r_warm":1,"direct":-0.5,"now":-0.5}},{"t":"Decide something short, and that's it","k":{"r_plan":1,"direct":0.5,"ft":-0.5}}],"from":"How you prefer to resolve a misunderstanding: discuss until solved, talk about feelings, or space and then return.","why":"A second check of the argument pace: who must finish today and who needs a night in between."},
+    {"id":"makeup","src":[["needs","15"]],"t":"The argument is over. What would do you the most good?","o":[{"t":"To hear sorry","k":{"r_sorry":1}},{"t":"To decide how it won't happen again","k":{"r_plan":1,"jp":0.5,"n_fix":0.5}},{"t":"To see that things are good between us again","k":{"r_warm":1,"anx":1}},{"t":"To talk calmly about what we both felt","k":{"r_talk":1,"ft":0.5}},{"t":"A little time alone, and it passes","k":{"r_go":1,"avo":1}}],"from":"What you need after an argument: a sign that all is well, a plan, a calm talk or time alone.","why":"Everyone makes up differently. When the ways are similar, it is easier to return to peace."},
+    {"id":"hurt","src":[["look","8"],["look","3"]],"t":"What would hurt you most in an argument?","o":[{"t":"[He|She] raises [his|her] voice at me","k":{"loud":1}},{"t":"[He|She] goes silent and pulls away","k":{"anx":1,"now":0.5}},{"t":"[He|She] tells me what is wrong with me","k":{"critic":1}},{"t":"[He|She] says I'm exaggerating","k":{"unseen":1}}],"from":"What puts you off most in a partner: one who bursts out in arguments, one who hides things, or one who is insensitive.","why":"This is the person's sensitive spot. Later we check whether the partner is likely to press on it."},
+    {"id":"ten","src":[["ideal","9"],["kind","11"]],"t":"Ten years from now, about what would you want to say: \"Thank G-d, we made it\"?","o":[{"t":"We have a warm home and happy children","k":{"t_family":1}},{"t":"We grew in Torah and in awe of Heaven","k":{"t_spirit":1}},{"t":"We got far in what we did","k":{"t_achieve":1}},{"t":"We helped many people","k":{"t_help":1}},{"t":"We lived calmly and contentedly","k":{"t_calm":1}},{"t":"We saw and did special things","k":{"t_new":1}}],"from":"How you see the future with your partner, and what makes a relationship successful.","why":"Shows the person's big goal in life."},
+    {"id":"push","src":[["ideal","19"],["ideal","21"]],"t":"In what would you most want your [husband|wife] to encourage you?","o":[{"t":"To be a good {father|mother}","k":{"t_family":1}},{"t":"To grow spiritually","k":{"t_spirit":1}},{"t":"To succeed and advance","k":{"t_achieve":1}},{"t":"To do kindness","k":{"t_help":1}},{"t":"To rest and enjoy what there is","k":{"t_calm":1}},{"t":"To try new things","k":{"t_new":1}}],"from":"How your partner inspires you, and what part they play in your growth.","why":"Another check of goals, this time through what the person wants for themselves."},
+    {"id":"bonus","src":[["rbc","5"]],"t":"You received a sum of money you weren't expecting. What would you want you two to do?","o":[{"t":"Put it all aside","k":{"save":1,"sp":0.5}},{"t":"Put most of it aside and enjoy the rest","k":{"save":0.7}},{"t":"Buy something the home needs","k":{"save":0.4}},{"t":"Travel or celebrate together","k":{"save":0,"e7":0.5,"t_new":0.5}},{"t":"Give a large part to charity","k":{"save":0.3,"t_help":1}}],"from":"What each would do with a tax refund, and whether there is a shared plan.","why":"Shows whether a person tends to save or to enjoy money."},
+    {"id":"buy","src":[["rbc","6"],["hidabroot",""]],"t":"Your [husband|wife] wants to buy something expensive. What would you want?","o":[{"t":"[He|She] asks me first","k":{"save":0.6,"ax_balance":0.5}},{"t":"[He|She] waits until it gets cheaper","k":{"save":1}},{"t":"[He|She] buys it, if it makes [him|her] happy","k":{"save":0,"ax_give":1}},{"t":"Each has their own amount, no need to ask","k":{"save":0.4,"ax_hold":1,"avo":0.5}}],"from":"What you do when you want to buy something a bit over budget: wait, ask or buy.","why":"Shows how a person wants money run at home, and how much they value giving way or keeping their own."},
+    {"id":"sure","src":[["ideal","16"],["ideal","2"]],"t":"What would most make you feel you chose well?","o":[{"t":"[He|She] stays by my side even when it is hard","k":{"commit":1,"e6":0.5}},{"t":"Daily life is good and pleasant for us","k":{"commit":0.7,"t_calm":0.5}},{"t":"We keep renewing ourselves","k":{"commit":0.3,"t_new":0.5}},{"t":"My heart keeps getting excited","k":{"commit":0,"e4":0.5,"sx":0.5}}],"from":"What makes you feel valued in a relationship: stability and loyalty, emotion, or surprises.","why":"Someone who leans on loyalty and good daily life stays easily with what they chose. Someone who leans on excitement needs more reinforcement."},
+    {"id":"holiday","src":[["ideal","20"],["hidabroot",""]],"t":"Each of you wants to be somewhere else for the holiday. What would you want to happen?","o":[{"t":"We find a solution we are both happy with","k":{"ax_balance":1}},{"t":"[He|She] gives way to me this time, because it matters to me","k":{"ax_hold":1}},{"t":"We go by what [he|she] wants. It will make me happy","k":{"ax_give":1}},{"t":"[He|She] decides. It matters less to me","k":{"ax_yield":1,"e9":0.5}},{"t":"We decide quickly and move on","k":{"ax_drive":1}},{"t":"It doesn't matter where, as long as we're together","k":{"ax_bond":1}}],"from":"How you want to spend holidays with your partner, and how important it is that they can give way.","why":"Shows what drives a person when there are two wishes: giving, keeping their own, balancing, moving forward, yielding or being together."},
+    {"id":"team","src":[["ideal","15"],["ideal","13"]],"t":"What kind of partnership would you want at home?","o":[{"t":"Each gives without keeping score","k":{"ax_give":1}},{"t":"Each has a clear role","k":{"ax_hold":1,"k_track":0.5}},{"t":"We consult on everything","k":{"ax_balance":1}},{"t":"We dream big and do it","k":{"ax_drive":1,"t_achieve":0.5}},{"t":"We don't get stuck on small things","k":{"ax_yield":1}},{"t":"We do almost everything together","k":{"ax_bond":1}}],"from":"What a meaningful relationship is: a stable partnership, a deep bond or a spark that renews. And which lifestyle you want.","why":"Another check of the six axes, this time in daily life and not in a disagreement."},
+    {"id":"trip","src":[["kind","3"],["truity","4"]],"t":"You are going on vacation. How would you want to prepare?","o":[{"t":"Find out all about the place before booking","k":{"k_dig":1,"jp":0.5,"sn":0.5}},{"t":"Make a plan for every day","k":{"k_track":1,"jp":1}},{"t":"Pack, set off and see where we get","k":{"k_spark":1,"jp":-1,"sn":-0.5}},{"t":"Prepare our own food and gear","k":{"k_build":1}}],"from":"Who likes a spontaneous trip, who plans, and who goes with the flow of the partner. And how closely the partner keeps to a schedule.","why":"Shows how a person approaches a task: checking, organizing, starting or doing by hand."},
+    {"id":"event","src":[["kind","13"],["kind","15"]],"t":"You are organizing a family celebration. Which part would you want to keep for yourself?","o":[{"t":"Researching and comparing prices","k":{"k_dig":1}},{"t":"Making lists and following up","k":{"k_track":1,"jp":0.5}},{"t":"Bringing ideas and getting started","k":{"k_spark":1,"sn":-0.5}},{"t":"Preparing and arranging with my hands","k":{"k_build":1,"sn":0.5}}],"from":"How you solve problems: improvising, following a known method, analyzing or considering everyone.","why":"The part a person wants for themselves shows their style. The rest they look for in a partner."},
+    {"id":"want1","src":[["look","2"],["kind","2"],["survey","1"]],"t":"What is most important to you in a [husband|wife]?","o":[{"t":"That [he|she] is calm","k":{"w_calm":1}},{"t":"That [he|she] is warm and caring","k":{"w_warm":1}},{"t":"That [he|she] is loyal and steady","k":{"w_loyal":1}},{"t":"That [he|she] is cheerful and funny","k":{"w_fun":1}}],"from":"Which trait matters most in a partner: emotional connection, reliability, warmth or sense of humor.","why":"This is the person's direct request. Later we check how far the other side is like that."},
+    {"id":"want2","src":[["collive","9,12,14"],["look","7"]],"t":"And of these, what is most important to you in a [husband|wife]?","o":[{"t":"That [he|she] is organized and responsible","k":{"w_order":1}},{"t":"That [he|she] thinks deeply","k":{"w_deep":1}},{"t":"That [he|she] knows how to decide and lead","k":{"w_strong":1}},{"t":"That [he|she] is independent","k":{"w_free":1}}],"from":"A shadchan's list of traits, from which you choose what really must be there: wisdom, responsibility, order, independence.","why":"Four other traits, so the person has to choose and can't say everything is important."},
+    {"id":"not1","src":[["look","3"],["look","8"],["kind","10"]],"t":"What would be hardest for you in a [husband|wife]?","o":[{"t":"That [he|she] is tense and irritable","k":{"w_calm":1}},{"t":"That [he|she] is cold and closed","k":{"w_warm":1}},{"t":"That I couldn't rely on [him|her]","k":{"w_loyal":1}},{"t":"That [he|she] is heavy and serious all the time","k":{"w_fun":1}}],"from":"What is least attractive in a partner: insensitivity, unreliability, coldness or too much seriousness.","why":"The same four traits from the opposite side. If the choice repeats, it really matters to the person."},
+    {"id":"not2","src":[["kind","10"],["collive","9,12,14"]],"t":"And of these, what would be hardest for you in a [husband|wife]?","o":[{"t":"That [he|she] is messy and forgets things","k":{"w_order":1}},{"t":"That [he|she] is shallow, and we'd have nothing to talk about","k":{"w_deep":1}},{"t":"That [he|she] has trouble deciding","k":{"w_strong":1}},{"t":"That [he|she] depends on me for everything","k":{"w_free":1}}],"from":"What suits you less in a partner: one who can't decide, one who is irresponsible, or one who is hard to rely on.","why":"The opposite side of the second four traits."}
+  ];
+
+  const ORDER = 'evening hard want1 loved get trip silent ten argue idea special decide guard not1 stress problem shabbat holiday insult together want2 makeup dream bonus tell hurt event team late push worst buy not2 sure sentence'.split(' ');
+  const Q = ORDER.map(id => LIST.find(x => x.id === id));
+
+  const order = (pid, x) => { let h = 7; for (const c of pid + x.id) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; const a = x.o.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h ^ (h >>> 13), 1103515245) + 12345) >>> 0; const j = (h >>> 8) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // Filter details. Switched off in this test version
+  const YN = [['yes', 'Yes'], ['no', 'No']];
+  const COMM = [['hasidic', 'Hasidic'], ['litvish', 'Litvish'], ['sephardi', 'Sephardi Haredi'], ['chabad', 'Chabad'], ['dati', 'Religious Zionist'], ['other', 'Other']];
+  const LEARN = [['full', 'Husband learns Torah all day'], ['half', 'Husband learns part of the day and works part'], ['work', 'Husband works']];
+  const CARD = [
+    { id: 'age', page: 1, type: 'number', text: 'Age' },
+    { id: 'status', page: 1, type: 'one', text: 'Marital status', opts: [['single', 'Single'], ['divorced', 'Divorced'], ['widowed', 'Widowed']] },
+    { id: 'kids', page: 1, type: 'one', text: 'Do you have children?', opts: YN },
+    { id: 'kohen', page: 1, type: 'one', only: 'm', text: 'Are you a Kohen?', opts: YN },
+    { id: 'community', page: 1, type: 'one', text: 'Which community do you belong to?', opts: COMM },
+    { id: 'learn', page: 1, type: 'one', text: 'What kind of home do you want in the first years?', opts: LEARN },
+    { id: 'want', page: 1, type: 'one', text: 'Do you want children?', opts: [['yes', 'Yes'], ['no', 'No'], ['open', 'Not decided yet']] },
+    { id: 'places', page: 1, type: 'many', text: 'Where could you live after the wedding?', opts: [['il', 'Israel'], ['us', 'United States'], ['ca', 'Canada'], ['eu', 'Europe and UK'], ['else', 'Elsewhere']] },
+    { id: 'langs', page: 1, type: 'many', text: 'Which languages are you comfortable speaking?', opts: [['he', 'Hebrew'], ['yi', 'Yiddish'], ['en', 'English'], ['fr', 'French'], ['ru', 'Russian'], ['es', 'Spanish']] },
+    { id: 'ageMin', page: 2, type: 'number', text: 'From age' },
+    { id: 'ageMax', page: 2, type: 'number', text: 'To age' },
+    { id: 'statusOk', page: 2, type: 'many', own: 'status', text: 'Marital status', opts: [['single', 'Single'], ['divorced', 'Divorced'], ['widowed', 'Widowed']] },
+    { id: 'kidsOk', page: 2, type: 'one', text: 'Is someone with children suitable for you?', opts: YN },
+    { id: 'communityOk', page: 2, type: 'many', own: 'community', text: 'From which community?', opts: COMM },
+    { id: 'learnOk', page: 2, type: 'many', own: 'learn', text: 'What kind of home suits you?', opts: LEARN },
+  ];
+
+  const FACTS = false;
+
+  const T = (s, f) => s.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, a, b) => (f ? b : a)).replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, a, b) => (f ? a : b));
+  const API = { v: 5, FACTS, LINK, LIST, Q, order, CARD, T };
+  if (typeof module !== 'undefined') module.exports = API; else root.QD = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script><script>
+(function (root) {
+  const D = typeof module !== 'undefined' ? require('./data.js') : root.QD;
+  const M = { attach: ['Closeness and space (attachment)', 14], wants: ['What was asked for and what is received', 14], needs: ['On a hard day: need and giving', 12], ennea: ['Enneagram', 10], instinct: ['Instincts', 9], mbti: ['MBTI', 9], heat: ['Arguing and making up', 7], love: ['Love languages', 8], mission: ['Life goals', 8], money: ['Money', 3], sore: ['Sensitive spots', 2], axes: ['The six axes', 2], commit: ['Commitment', 1], action: ['Action style (Kolbe)', 1] };
+  const BANDS = { strong: 60, check: 55 }, GUARD = { chase: .62, wants: .37 }, LET = { ei: .15, sn: .35, ft: .25, jp: .25 }, NEED = ['feel', 'calm', 'fix', 'space'], LOVE = ['words', 'time', 'deeds', 'gifts'], INST = ['sp', 'so', 'sx'], GOAL = ['family', 'spirit', 'achieve', 'help', 'calm', 'new'], AXK = ['give', 'hold', 'balance', 'drive', 'yield', 'bond'], ACK = ['dig', 'track', 'spark', 'build'], REP = ['sorry', 'plan', 'warm', 'talk', 'go'], QUA = ['calm', 'warm', 'loyal', 'fun', 'order', 'deep', 'strong', 'free'];
+  const TNAME = { 1: 'the Reformer', 2: 'the Giver', 3: 'the Achiever', 4: 'the Individualist', 5: 'the Investigator', 6: 'the Loyalist', 7: 'the Adventurer', 8: 'the Challenger', 9: 'the Peacemaker' };
+  const H = 1, O = .65, L = .3;
+  const ENN = {
+    '1-1': [L, "Both have high standards and may keep correcting each other"],
+    '1-2': [O, "Both care for everyone, and need to learn to say what they need"],
+    '1-3': [O, "An efficient team that must remember to rest"],
+    '1-4': [O, "Order versus feeling: each can both balance and irritate"],
+    '1-5': [O, "Calm and honest, and need to show more warmth"],
+    '1-6': [H, "Two responsible people you can rely on"],
+    '1-7': [O, "One brings order and one joy, as long as they do not become parent and child"],
+    '1-8': [L, "Two strong wills that may clash"],
+    '1-9': [H, "One calms and one drives"],
+    '2-2': [L, "Both give, and both wait to be given to"],
+    '2-3': [O, "A warm, successful couple that must look after the relationship itself"],
+    '2-4': [H, "Both speak feelings and grow close easily"],
+    '2-5': [O, "One wants closeness and one quiet, and they complete each other if they talk about it"],
+    '2-6': [H, "A devoted and caring home"],
+    '2-7': [O, "Warm and happy, but they put off hard talks"],
+    '2-8': [H, "One softens and one protects"],
+    '2-9': [O, "Very pleasant, but it is hard for them to say what they want"],
+    '3-3': [L, "Two engines, and little time for home"],
+    '3-4': [H, "Success and depth: each completes the other"],
+    '3-5': [O, "Efficient and smart, and need closeness too"],
+    '3-6': [H, "One gives courage and one caution"],
+    '3-7': [L, "Both run forward, and no one stops"],
+    '3-8': [L, "Both want to lead"],
+    '3-9': [H, "One gives direction and one gives rest"],
+    '4-4': [L, "One's feeling amplifies the other's"],
+    '4-5': [H, "Both love depth"],
+    '4-6': [O, "Feeling and loyalty, when there is enough reassurance"],
+    '4-7': [O, "One deep and one light: complementary, but not always understanding"],
+    '4-8': [L, "A lot of intensity and storms from both sides"],
+    '4-9': [H, "One calms and one awakens"],
+    '5-5': [O, "Quiet and respect, and closeness must be initiated"],
+    '5-6': [H, "Both think carefully and prepare"],
+    '5-7': [O, "One brings movement and one depth, with different energy"],
+    '5-8': [H, "One understands and one carries out"],
+    '5-9': [H, "A quiet home without pressure"],
+    '6-6': [L, "Very loyal, and worry twice as much"],
+    '6-7': [L, "Caution versus optimism, a recurring argument about risks"],
+    '6-8': [H, "One protects and one is loyal"],
+    '6-9': [H, "Steady and calming, even if they decide slowly"],
+    '7-7': [L, "Lots of fun, and they run from hard things"],
+    '7-8': [L, "Lots of power, and no one stops"],
+    '7-9': [H, "Joy and calm together"],
+    '8-8': [L, "Both want to decide"],
+    '8-9': [H, "One strong and one calming"],
+    '9-9': [O, "A quiet home where it is hard to say what bothers you"] };
+  const AX = { give: 'Giving', hold: 'Boundaries', balance: 'Harmony', drive: 'Drive', yield: 'Yielding', bond: 'Connection' };
+  const AXT = {
+    'give-give': [O, "Two givers, who need to learn to receive too"],
+    'give-hold': [H, "Giving and boundaries complete each other"],
+    'balance-give': [H, "A warm and understanding home"],
+    'drive-give': [O, "Great power together, as long as one does not only serve the other"],
+    'give-yield': [H, "Very few quarrels"],
+    'bond-give': [H, "Much closeness and warmth"],
+    'hold-hold': [L, "Both stand their ground"],
+    'hold-yield': [O, "Smooth on the outside, but one may always give in"],
+    'drive-hold': [O, "They do a lot, and need to rest"],
+    'balance-hold': [L, "Direct versus gentle, so it is easy to misunderstand"],
+    'bond-hold': [O, "Both loyal, and show it differently"],
+    'yield-yield': [O, "Very quiet, but hard to decide"],
+    'drive-yield': [O, "Complementary, if the leader remembers to ask"],
+    'bond-yield': [H, "Soft closeness without drama"],
+    'drive-drive': [L, "Both are running, and the home waits"],
+    'balance-drive': [O, "One fast and one sensitive"],
+    'bond-drive': [O, "One builds outside and one at home"],
+    'balance-balance': [O, "They understand each other, but do not say what they want"],
+    'balance-bond': [H, "Feeling and devotion go well together"],
+    'bond-bond': [O, "Very devoted, and alarmed by any distance"],
+    'balance-yield': [H, "A soft home, with no need to win"] };
+  const ACT = { 'dig-dig': [0.8, "Both check first"], 'dig-track': [1, "One checks and one organizes"], 'dig-spark': [0.3, "One checks everything and one has already started"], 'build-dig': [0.7, "One reads and one tries"], 'track-track': [0.8, "Both work in order"], 'spark-track': [0.3, "Order versus a quick start"], 'build-track': [1, "One organizes and one carries out"], 'spark-spark': [0.7, "Both start fast"], 'build-spark': [1, "One initiates and one builds"], 'build-build': [0.8, "Both like working with their hands"] };
+  const NAMES = { n: { feel: 'Someone who understands him', calm: 'A calm person', fix: 'Help with a solution', space: 'Quiet' }, l: { words: 'Kind words', time: 'Time together', deeds: 'Acts of help', gifts: 'Gifts' }, i: { sp: 'Security and money', so: 'A place in the community', sx: 'The closest person' }, t: { family: 'Family', spirit: 'Torah and spirituality', achieve: 'Success', help: 'Giving to others', calm: 'A quiet life', new: 'New experiences' }, k: { dig: 'Checks', track: 'Organizes', spark: 'Initiates', build: 'Builds' } };
+  const TG = { 1: [.1, .25, .5, .15], 2: [.6, .2, .2, 0], 3: [.1, .2, .6, .1], 4: [.7, .1, 0, .2], 5: [0, .1, .3, .6], 6: [.3, .3, .3, .1], 7: [.1, .5, .2, .2], 8: [.05, .3, .6, .05], 9: [.2, .5, 0, .3] };
+  const TL = { 1: [.1, .2, .6, .1], 2: [.3, .1, .35, .25], 3: [.2, .1, .4, .3], 4: [.4, .3, .05, .25], 5: [.1, .5, .3, .1], 6: [.1, .35, .45, .1], 7: [.2, .4, .05, .35], 8: [.05, .15, .5, .3], 9: [.1, .5, .3, .1] };
+  const QN = { calm: ['Calm', 'Calm', 'Calm'], warm: ['Warmth and care', 'Warm and caring', 'Warm and caring'], loyal: ['Loyalty and stability', 'Loyal and steady', 'Loyal and steady'], fun: ['Joy and humor', 'Cheerful and funny', 'Cheerful and funny'], order: ['Order and responsibility', 'Organized and responsible', 'Organized and responsible'], deep: ['Depth', 'Thinks deeply', 'Thinks deeply'], strong: ['Leadership', 'Knows how to lead', 'Knows how to lead'], free: ['Independence', 'Independent', 'Independent'] };
+  const REPN = { sorry: 'An apology', plan: 'A plan', warm: 'A sign that things are good again', talk: 'A calm talk', go: 'Time alone' };
+  const key = (a, b) => (a < b ? a + '-' + b : b + '-' + a), mean = a => a.reduce((x, y) => x + y, 0) / a.length, clip = v => Math.max(0, Math.min(1, v));
+  const both = (a, b) => (2 * Math.min(a, b) + Math.max(a, b)) / 3;
+  const share = o => { const w = Object.entries(o).map(([k, u]) => [k, 3 ** u]), s = w.reduce((t, x) => t + x[1], 0); return Object.fromEntries(w.map(([k, x]) => [k, x / s])); };
+  const meet = (p, q) => { const ks = Object.keys(p), m = 1 / ks.length; return ks.reduce((t, k) => t + (p[k] - m) * (q[k] - m), 0); }, side = (a, b) => 4 * (a - .5) * (b - .5);
+  const table = (p, q, T) => { let s = 0; for (const a in p) for (const b in q) s += p[a] * q[b] * T[key(a, b)][0]; return s; };
+  const whole = o => { const m = Object.values(o).reduce((a, b) => a + b, 0) || 1; return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v / m])); };
+  const gets = (need, give) => Object.keys(need).reduce((t, k) => t + need[k] * give[k], 0), top = o => Object.keys(o).sort((a, b) => o[b] - o[a])[0], sorted = o => Object.keys(o).sort((a, b) => o[b] - o[a]);
+  const GRID = Object.fromEntries(D.LIST.map(q => [q.id, [...new Set(q.o.flatMap(o => Object.keys(o.k)))].map(k => { const v = q.o.map(o => o.k[k] || 0), a = mean(v); return { k, v, a, up: Math.max(...v) - a, dn: a - Math.min(...v) }; })]));
+  const ALL = [...new Set(D.LIST.flatMap(q => GRID[q.id].map(g => g.k)))], SCAL = ['ei', 'sn', 'ft', 'jp', 'anx', 'avo', 'save', 'commit', 'critic', 'unseen', 'loud', 'now', 'direct'];
+  const SURE = { ei: .8, sn: .8, ft: 1, jp: .9, anx: .65, avo: .65, save: .55, commit: .4, critic: .4, unseen: .4, loud: .3, now: .5, direct: .65 };
+  const memo = new WeakMap();
+  function read(p) {
+    if (memo.has(p.answers)) return memo.get(p.answers);
+    const pt = Object.fromEntries(ALL.map(k => [k, 0])), up = { ...pt }, dn = { ...pt };
+    for (const q of D.LIST) { const c = p.answers[q.id]; if (c == null || !q.o[c]) continue; for (const g of GRID[q.id]) { pt[g.k] += g.v[c] - g.a; up[g.k] += g.up; dn[g.k] += g.dn; } }
+    const t = {}; for (const k of SCAL) t[k] = clip(.5 + .5 * SURE[k] * (pt[k] >= 0 ? (up[k] ? pt[k] / up[k] : 0) : pt[k] / dn[k]));
+    const r = make(t, pt); const ord = D.LIST.map(q => D.order(String(p.id || ''), q).indexOf(p.answers[q.id])), same = Math.max(...[0, 1, 2, 3, 4, 5].map(i => ord.filter(x => x === i).length));
+    r.doubt = same >= 30 ? 'An answer in the same place on the screen was chosen almost every time' : ''; memo.set(p.answers, r); return r;
+  }
+  function make(t, pt) {
+    const g = (pre, ks, by = .7) => share(Object.fromEntries(ks.map(k => [k, by * (pt[pre + k] || 0)])));
+    const r = { t, ennea: g('e', [1, 2, 3, 4, 5, 6, 7, 8, 9], 1), inst: g('', INST, .5), axes: g('ax_', AXK), goals: g('t_', GOAL), act: g('k_', ACK), need: g('n_', NEED), lneed: g('l_', LOVE), rep: g('r_', REP), want: g('w_', QUA) }, e = r.ennea;
+    const byType = (T, i) => Object.keys(T).reduce((s, k) => s + e[k] * T[k][i], 0);
+    r.give = whole(Object.fromEntries(NEED.map((k, i) => [k, .4 * r.need[k] + .35 * byType(TG, i) + .25 * (k === 'feel' ? t.ft : k === 'fix' ? 1 - t.ft : .5) / 2])));
+    r.lgive = whole(Object.fromEntries(LOVE.map((k, i) => [k, .6 * r.lneed[k] + .4 * byType(TL, i)])));
+    const raw = { calm: e[9] + .5 * e[5] - .5 * e[4] - .3 * e[8] + .6 * (1 - t.anx), warm: e[2] + .5 * e[9] + .7 * t.ft + .5 * r.need.feel, loyal: e[6] + .5 * e[1] + .6 * t.commit + .5 * r.inst.sp, fun: e[7] + .4 * t.ei + .6 * r.goals.new, order: e[1] + .8 * t.jp + .8 * r.act.track, deep: e[4] + e[5] + .7 * (1 - t.sn), strong: e[8] + .6 * e[3] + r.axes.drive + .3 * (1 - t.ft), free: e[5] + .7 * t.avo + .8 * r.axes.hold };
+    r.raw = raw; r.qual = Object.fromEntries(QUA.map(k => [k, clip(.5 + .22 * (raw[k] - AVG[k][0]) / AVG[k][1])]));
+    r.letters = ['ei', 'sn', 'ft', 'jp'].map(k => (Math.abs(t[k] - .5) < .05 ? '?' : t[k] > .5 ? k[0] : k[1]).toUpperCase()).join('');
+    r.type = +top(r.ennea); r.style = t.anx >= .6 ? (t.avo >= .6 ? 'both' : 'close') : t.avo >= .6 ? 'space' : 'steady'; r.doubt = ''; return r;
+  }
+  const AVG = { calm: [.41, .35], warm: [.64, .35], loyal: [.62, .33], fun: [.43, .31], order: [.72, .37], deep: [.56, .35], strong: [.49, .34], free: [.55, .35] };
+  const NORM = { attach: [.566, .089], wants: [.481, .048], needs: [-.004, .054], ennea: [.698, .200], instinct: [.000, .084], mbti: [.001, .079], heat: [-.000, .096], love: [-.004, .042], mission: [.001, .048], money: [.818, .116], sore: [.585, .097], axes: [.743, .075], commit: [.469, .112], action: [.732, .066] };
+  const mw = (x, y) => (x.gender === 'm' ? [x, y] : [y, x]);
+  const score = (x, y) => { const [m, w] = mw(x, y); return pairOf(read(m), read(w)); };
+  function pairOf(r, s) {
+    const a = r.t, b = s.t, chase = Math.max(Math.min(a.anx, b.avo), Math.min(b.anx, a.avo)), pace = side(a.now, b.now), tone = side(a.direct, b.direct);
+    const toM = meet(r.need, s.give), toW = meet(s.need, r.give), lM = meet(r.lneed, s.lgive), lW = meet(s.lneed, r.lgive), wM = gets(r.want, s.qual), wW = gets(s.want, r.qual), avg = k => (a[k] + b[k]) / 2;
+    const hit = (p, o) => (p.t.critic * (.5 * o.t.direct + .5 * Math.min(1, 2 * (o.ennea[1] + o.ennea[8]))) + p.t.unseen * (1 - o.qual.warm) + p.t.loud * (1 - o.qual.calm)) / 1.5;
+    const parts = {
+      attach: 1 - (.6 * chase + .25 * avg('avo') + .15 * avg('anx')), wants: both(wM, wW), needs: both(toM, toW), love: both(lM, lW), ennea: table(r.ennea, s.ennea, ENN), instinct: meet(r.inst, s.inst),
+      mbti: Object.keys(LET).reduce((t, k) => t + LET[k] * side(a[k], b[k]), 0), heat: .4 * pace + .3 * tone + 3 * meet(r.rep, s.rep), mission: meet(r.goals, s.goals),
+      money: 1 - Math.abs(a.save - b.save) - .4 * Math.max(0, .5 - avg('save')), sore: 1 - (hit(r, s) + hit(s, r)) / 2, axes: table(r.axes, s.axes, AXT), commit: both(a.commit, b.commit), action: table(r.act, s.act, ACT) };
+    const rawParts = { ...parts }; for (const k in parts) parts[k] = clip(.5 + .2 * (parts[k] - NORM[k][0]) / NORM[k][1]);
+    const total = Object.keys(M).reduce((t, k) => t + M[k][1] * parts[k], 0), guards = [];
+    if (chase >= GUARD.chase) guards.push('One needs a lot of closeness and the other a lot of space'); if (wM < GUARD.wants) guards.push('She does not look like what he asked for'); if (wW < GUARD.wants) guards.push('He does not look like what she asked for');
+    const shown = Math.round(total); let band = shown >= BANDS.strong ? 'strong' : shown >= BANDS.check ? 'check' : 'low'; if (band === 'strong' && guards.length) band = 'check';
+    return { total, shown, band, parts, rawParts, guards, d: { r, s, toM, toW, lM, lW, wM, wW, chase, pace } };
+  }
+  const THIRD = { need: [-.024, .013], love: [-.019, .009], want: [.459, .517] }, say3 = k => v => (v >= THIRD[k][1] ? 'yes' : v >= THIRD[k][0] ? 'partly' : 'a little'), got = say3('need'), gotL = say3('love'), gotQ = say3('want');
+  const STY = { steady: ['is calm in the relationship', 'is calm in the relationship'], close: ['needs a lot of closeness', 'needs a lot of closeness'], space: ['needs a lot of space', 'needs a lot of space'], both: ['needs both a lot of closeness and a lot of space', 'needs both a lot of closeness and a lot of space'] };
+  function explain(x, y) {
+    const [m, w] = mw(x, y), z = score(m, w), { r, s } = z.d, a = r.t, b = s.t, N = NAMES, her = x => x.replace('him', 'her'), low = x => x.toLowerCase(), com = GOAL.map(k => [k, Math.min(r.goals[k], s.goals[k])]).sort((p, q) => q[1] - p[1]).filter(p => p[1] >= .2).slice(0, 2).map(p => low(N.t[p[0]]));
+    const ax = [top(r.axes), top(s.axes)], ac = [top(r.act), top(s.act)], dif = ['ei', 'sn', 'ft', 'jp'].filter(k => Math.abs(a[k] - b[k]) >= .5).length, two = o => sorted(o).slice(0, 2), qn = o => two(o).map(k => low(QN[k][0])).join(' and ');
+    const say = {
+      attach: `He ${STY[r.style][0]}, she ${STY[s.style][1]}.`, wants: `He asked for ${qn(r.want)}. She looks like that: ${gotQ(z.d.wM)}. She asked for ${qn(s.want)}. He looks like that: ${gotQ(z.d.wW)}.`,
+      needs: `He mainly needs ${low(N.n[top(r.need)])}, and gets it from her: ${got(z.d.toM)}. She mainly needs ${low(her(N.n[top(s.need)]))}, and gets it from him: ${got(z.d.toW)}.`,
+      ennea: `He is a ${r.type} (${TNAME[r.type]}), she is a ${s.type} (${TNAME[s.type]}). ${ENN[key(r.type, s.type)][1]}.`, instinct: `His strongest: ${low(N.i[top(r.inst)])}. Her strongest: ${low(N.i[top(s.inst)])}.`, mbti: `He is ${r.letters}, she is ${s.letters}. ${dif ? `A big gap in ${dif} of the 4 letters.` : 'No big gap in any letter.'}`,
+      heat: `${z.d.pace <= -.12 ? 'One wants to finish at once and one needs a break.' : 'Their pace in an argument fits.'} To make up he needs ${low(REPN[top(r.rep)])}, she needs ${low(REPN[top(s.rep)])}.`,
+      love: `He mainly needs ${low(N.l[top(r.lneed)])}, and gets it from her: ${gotL(z.d.lM)}. She mainly needs ${low(N.l[top(s.lneed)])}, and gets it from him: ${gotL(z.d.lW)}.`, mission: com.length ? `Important to both: ${com.join(', ')}.` : 'There is no one goal that is very important to both.',
+      money: Math.abs(a.save - b.save) >= .4 ? `${a.save > b.save ? 'He saves more than she does' : 'She saves more than he does'}.` : a.save + b.save < .8 ? 'Both like to spend.' : 'A similar approach to money.',
+      sore: z.parts.sore >= .62 ? 'Their habits do not hurt the sensitive spots.' : "One's habits can hurt a sensitive spot of the other.", axes: `His: ${AX[ax[0]]}, hers: ${AX[ax[1]]}. ${AXT[key(...ax)][1]}.`,
+      commit: Math.min(a.commit, b.commit) >= .6 ? 'Both lean on loyalty and stability.' : Math.max(a.commit, b.commit) >= .6 ? 'One leans on stability, and one needs more renewal.' : 'Both need renewal to feel they chose well.', action: `His: ${low(N.k[ac[0]])}, hers: ${low(N.k[ac[1]])}. ${ACT[key(...ac)][1]}.` };
+    const ks = Object.keys(M); return { ...z, say, good: ks.filter(k => z.parts[k] >= SPLIT[k][1]), effort: ks.filter(k => z.parts[k] <= SPLIT[k][0]) };
+  }
+  const SPLIT = Object.fromEntries(Object.keys(M).map(k => [k, [.38, .63]]));
+  const TAG = { ei: ['E, energy from people', 'I, energy from quiet'], sn: ['S, details', 'N, ideas'], ft: ['F, feeling', 'T, logic'], jp: ['J, order and plan', 'P, flexibility'], anx: ['Need for closeness'], avo: ['Need for space'], critic: ['Sensitivity to criticism'], unseen: ['Sensitivity to lack of attention'], loud: ['Sensitivity to a raised voice'], now: ['Talk right away', 'Wait and calm down'], direct: ['Direct speech', 'Gentle speech'], sp: ['Instinct: security and home'], so: ['Instinct: social and community'], sx: ['Instinct: the closest person'] };
+  const NEEDN = { feel: 'Understanding', calm: 'Calm', fix: 'Solution', space: 'Space' }, PREF = { n: ['Need', NEEDN], l: ['Love language', NAMES.l], t: ['Goal', NAMES.t], ax: ['Axis', AX], k: ['Style', NAMES.k], r: ['Making up', REPN], w: ['Looking for', Object.fromEntries(QUA.map(k => [k, QN[k][0]]))] };
+  function tags(o) {
+    const L = [], types = Object.keys(o.k).filter(k => /^e[1-9]$/.test(k)).map(k => k[1]); if (types.length) L.push(types.length > 1 ? `Enneagram ${types.slice(0, -1).join(', ')} or ${types[types.length - 1]}` : `${Math.max(...types.map(t => o.k['e' + t])) < 1 ? 'A little ' : ''}Enneagram ${types[0]} (${TNAME[types[0]]})`);
+    for (const k in o.k) { const v = o.k[k]; if (/^e[1-9]$/.test(k)) continue; if (k === 'save') { if (v !== .5) L.push(v > .5 ? 'Saving' : 'Enjoying money'); continue; } if (k === 'commit') { L.push(v > .5 ? 'Stability' : 'Renewal'); continue; } const [p, x] = k.split('_'), few = Math.abs(v) < 1 ? 'A little: ' : ''; L.push(few + (x ? `${PREF[p][0]}: ${PREF[p][1][x]}` : TAG[k][v > 0 ? 0 : 1])); }
+    return L.length ? L.join(' · ') : 'In the middle, adds to neither side';
+  }
+  const TOPIC = { ei: 'mbti', sn: 'mbti', ft: 'mbti', jp: 'mbti', sp: 'instinct', so: 'instinct', sx: 'instinct', anx: 'attach', avo: 'attach', unseen: 'sore', critic: 'sore', loud: 'sore', now: 'heat', direct: 'heat', save: 'money', commit: 'commit', n: 'needs', l: 'love', r: 'heat', t: 'mission', k: 'action', ax: 'axes', w: 'wants' };
+  const topics = q => { const c = {}; for (const o of q.o) for (const k in o.k) { const t = /^e[1-9]$/.test(k) ? 'ennea' : TOPIC[k.split('_')[0]]; c[t] = Math.max(c[t] || 0, Math.abs(o.k[k])); } return Object.keys(c).sort((a, b) => c[b] - c[a] || M[b][1] - M[a][1]).filter(t => c[t] >= .7); };
+  const sources = q => { const m = new Map(); for (const [l, n] of q.src) m.set(l, [...(m.get(l) || []), ...(n ? String(n).split(',') : [])]); return [...m].map(([l, n]) => ({ name: D.LINK[l][0], url: D.LINK[l][1], at: n.length ? ` (${n.length > 1 ? (l === 'collive' ? 'items' : 'questions') : (l === 'collive' ? 'item' : 'question')} ${n.sort((a, b) => a - b).join(', ')})` : '' })); };
+  const validAnswers = a => !!a && D.LIST.every(q => Number.isInteger(a[q.id]) && a[q.id] >= 0 && a[q.id] < q.o.length);
+  function missing(p) {
+    const e = [], f = p.profile || {}, okv = (q, v) => q.opts.some(o => o[0] === v); if (!['m', 'f'].includes(p.gender)) e.push('gender'); if (!D.FACTS) return e;
+    for (const q of D.CARD) { if (q.only && q.only !== p.gender) continue; const v = f[q.id]; if (q.type === 'number' ? !(Number.isInteger(v) && v >= 18 && v <= 99) : q.type === 'one' ? !okv(q, v) : !(Array.isArray(v) && v.length && v.every(x => okv(q, x)))) e.push(q.id); }
+    if (f.ageMin > f.ageMax) e.push('ageMax'); return e;
+  }
+  const ready = p => !missing(p).length && validAnswers(p.answers);
+  function blocks(x, y) {
+    if (x.gender === y.gender) return ['Same gender']; const [m, w] = mw(x, y), o = new Set(), has = v => v != null && v !== '', no = (l, v) => Array.isArray(l) && has(v) && !l.includes(v), apart = (a, b) => Array.isArray(a) && Array.isArray(b) && !a.some(k => b.includes(k));
+    for (const [f, g] of [[m.profile, w.profile], [w.profile, m.profile]]) {
+      if (has(g.age) && ((has(f.ageMin) && g.age < f.ageMin) || (has(f.ageMax) && g.age > f.ageMax))) o.add('Age'); if (no(f.statusOk, g.status)) o.add('Marital status'); if (g.kids === 'yes' && f.kidsOk === 'no') o.add('Existing children');
+      if (no(f.communityOk, g.community)) o.add('Community'); if (no(f.learnOk, g.learn)) o.add('Learning and livelihood'); if (f.want === 'yes' && g.want === 'no') o.add('Wanting children'); }
+    if (m.profile.kohen === 'yes' && w.profile.status === 'divorced') o.add('Kohen and divorcee');
+    if (apart(m.profile.places, w.profile.places)) o.add('Place of residence'); if (apart(m.profile.langs, w.profile.langs)) o.add('Shared language');
+    return [...o];
+  }
+  function matchPool(people, cap = 3, seen = new Set(), used = {}) {
+    const ok = people.filter(p => ready(p) && !read(p).doubt), men = ok.filter(p => p.gender === 'm'), women = ok.filter(p => p.gender === 'f'), all = [], n = { ...used }, picks = [], why = {}; ok.forEach(p => (why[p.id] = { passed: 0, good: 0, blocked: {} }));
+    for (const m of men) for (const w of women) { if (!!m.fake !== !!w.fake) continue; const b = blocks(m, w); if (b.length) { for (const i of [m.id, w.id]) b.forEach(t => (why[i].blocked[t] = (why[i].blocked[t] || 0) + 1)); continue; }
+      const s = score(m, w); for (const i of [m.id, w.id]) { why[i].passed++; if (s.band !== 'low') why[i].good++; } if (s.band !== 'low' && !seen.has(m.id + '~' + w.id)) all.push({ m: m.id, w: w.id, total: s.total, band: s.band }); }
+    all.sort((a, b) => (b.band === 'strong') - (a.band === 'strong') || b.total - a.total || (a.m + a.w < b.m + b.w ? -1 : 1));
+    for (const p of all) if ((n[p.m] || 0) < cap && (n[p.w] || 0) < cap) { picks.push(p); n[p.m] = (n[p.m] || 0) + 1; n[p.w] = (n[p.w] || 0) + 1; }
+    return { picks, all, why, count: n };
+  }
+  const API = { M, BANDS, GUARD, LET, ENN, AXT, ACT, TNAME, AX, STY, NAMES, QN, REPN, TG, TL, AVG, SPLIT, SURE, tags, topics, sources, GRID, read, make, pairOf, score, explain, missing, validAnswers, ready, blocks, matchPool, share, top, sorted };
+  if (typeof module !== 'undefined') module.exports = API; else root.QE = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script><script>
+(function (root) {
+  const node = typeof module !== 'undefined', D = node ? require('./data.js') : root.QD, E = node ? require('./engine.js') : root.QE;
+  const rng = s => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const MEN = 'Avi Benny Gadi David Hillel Zev Chaim Tuvia Yossi Yaakov Levi Meir Moshe Natan Amos Pinchas Tzvi Rafi Shlomo Shmuel'.split(' '), WOM = 'Esther Batya Gila Dina Hadas Zehava Chana Tova Yael Leah Miriam Naomi Adina Penina Tzivia Rivka Rachel Ruth Sara Tamar'.split(' ');
+  const SC = ['ei', 'sn', 'ft', 'jp', 'anx', 'avo', 'save', 'commit', 'critic', 'unseen', 'loud', 'now', 'direct'], GR = { sp: ['sp', 'so', 'sx'], ax: ['give', 'hold', 'balance', 'drive', 'yield', 'bond'].map(k => 'ax_' + k), t: ['family', 'spirit', 'achieve', 'help', 'calm', 'new'].map(k => 't_' + k), k: ['dig', 'track', 'spark', 'build'].map(k => 'k_' + k), n: ['feel', 'calm', 'fix', 'space'].map(k => 'n_' + k), l: ['words', 'time', 'deeds', 'gifts'].map(k => 'l_' + k), r: ['sorry', 'plan', 'warm', 'talk', 'go'].map(k => 'r_' + k), w: ['calm', 'warm', 'loyal', 'fun', 'order', 'deep', 'strong', 'free'].map(k => 'w_' + k) };
+  function couples(each, seed, noise = .1) {
+    const r = rng(seed), gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.28318 * r()), clamp = v => Math.max(-1, Math.min(1, v)), pick = a => a[Math.floor(r() * a.length)], out = [];
+    const soul = () => { const s = {}; for (const k of SC) s[k] = clamp(.6 * gauss()); for (const g in GR) for (const k of GR[g]) s[k] = .9 * gauss(); s.type = 1 + Math.floor(r() * 9); return s; };
+    const aff = (s, k) => (/^e[1-9]$/.test(k) ? (+k[1] === s.type ? 1.6 : -.2) : SC.includes(k) ? 1.8 * s[k] : 1.3 * s[k]);
+    const fill = s => { const a = {}; for (const q of D.LIST) { if (r() < noise) { a[q.id] = Math.floor(r() * q.o.length); continue; } const u = q.o.map(o => Object.entries(o.k).reduce((t, [k, v]) => t + v * aff(s, k), 0) - .45 * Math.log(-Math.log(r() + 1e-12) + 1e-12)); a[q.id] = u.indexOf(Math.max(...u)); } return a; };
+    const truth = s => { const t = Object.fromEntries(SC.map(k => [k, .5 + .5 * s[k]])), pt = {}; for (let i = 1; i <= 9; i++) pt['e' + i] = i === s.type ? 3 : 0; for (const g in GR) for (const k of GR[g]) pt[k] = (g === 'sp' ? 2.4 : 1.7) * s[k]; return E.make(t, pt); };
+    for (const kind of ['good', 'random', 'hard']) for (let i = 0; i < each; i++) {
+      const a = soul(), ta = truth(a), n = out.length + 1; let b = soul(); if (kind !== 'random') { let best = null; for (let k = 0; k < 40; k++) { const c = soul(), v = E.pairOf(ta, truth(c)).total * (kind === 'good' ? 1 : -1); if (best === null || v > best) { best = v; b = c; } } }
+      const age = 20 + Math.floor(r() * r() * 14), com = pick(['litvish', 'hasidic', 'sephardi', 'dati']), learn = com === 'dati' ? 'work' : pick(['full', 'half', 'work']), more = r() < .6;
+      const prof = (g, y) => ({ age: y, status: 'single', kids: 'no', community: com, learn, want: 'yes', places: ['il'], langs: ['he'], ageMin: Math.max(18, g ? y - 2 : y - 6), ageMax: g ? y + 7 : y + 2, statusOk: ['single'], kidsOk: 'no', communityOk: more && com !== 'dati' ? ['litvish', 'hasidic', 'sephardi'] : [com], learnOk: more ? ['full', 'half', 'work'] : [learn], ...(g ? {} : { kohen: 'no' }) });
+      const mk = (g, s, y, nm) => ({ id: 'f' + n + (g ? 'w' : 'm'), name: nm + ' ' + n, contact: '', gender: g ? 'f' : 'm', fake: true, couple: n, kind, done: true, profile: prof(g, y), answers: fill(s) });
+      out.push({ n, kind, ta, tb: truth(b), sa: a, sb: b, m: mk(0, a, age, MEN[(n - 1) % 20]), w: mk(1, b, Math.max(18, age - Math.floor(r() * 3)), WOM[(n - 1) % 20]) });
+    }
+    return out;
+  }
+  function report(cs) {
+    const men = cs.map(c => c.m), wom = cs.map(c => c.w), mean = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0), rows = cs.map(c => { const t = E.score(c.m, c.w); return { c, ...t, rankM: wom.filter(w => E.score(c.m, w).total > t.total).length + 1, rankW: men.filter(m => E.score(m, c.w).total > t.total).length + 1 }; });
+    const by = k => rows.filter(x => x.c.kind === k); let win = 0; for (const g of by('good')) for (const h of by('hard')) win += g.total > h.total ? 1 : 0;
+    const beat = x => 1 - (x.rankM + x.rankW - 2) / 2 / Math.max(1, cs.length - 1); return { rows, avg: Object.fromEntries(['good', 'random', 'hard'].map(k => [k, mean(by(k).map(x => x.total))])), beat: Object.fromEntries(['good', 'random', 'hard'].map(k => [k, mean(by(k).map(beat))])), win: win / (by('good').length * by('hard').length) };
+  }
+  const API = { couples, report, rng }; if (node) module.exports = API; else root.QS = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script><script>
+{
+  const D = QD, E = QE, $ = i => document.getElementById(i), app = $('app'), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const TABS = { quiz: 'Questionnaire', people: 'People', offers: 'Proposals', makers: 'Matchmakers', test: 'Test', how: 'How it is calculated' }, CAP = 3, OPEN = ['new', 'sent', 'met'];
+  const ST = { new: 'New', sent: 'Sent to matchmaker', met: 'Meeting', no: 'Not suitable', yes: 'Engaged' }, BN = { strong: 'Strong proposal', check: 'Worth checking', low: 'Low score' };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ls = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  let db = null, mode = 'wait', got = {}, people = {}, makers = {}, offers = {}, fake = null, fakes = [], pend = ls.get('mqen-pend') || {}, busy = false, fail = '';
+  const local = ls.get('mqen-local') || { people: {}, makers: {}, offers: {}, fake: null };
+  const pendAll = () => { ls.set('mqen-pend', pend); note(); };
+  function put(path, data) {
+    const [c, id] = path.split('/'); if (c === 'people') data ? (people[id] = data) : delete people[id]; if (c === 'makers') data ? (makers[id] = data) : delete makers[id]; if (path === 'state/offers') offers = data.list; if (path === 'state/fake') setFake(data);
+    if (mode === 'local') { ls.set('mqen-local', { people, makers, offers, fake }); return; } pend[path] = data; pendAll(); flush();
+  }
+  async function flush() {
+    if (busy || mode !== 'db') return; busy = true; fail = '';
+    for (let path; (path = Object.keys(pend)[0]); ) { const data = pend[path]; try { data ? await db.doc(path).set(JSON.parse(JSON.stringify(data))) : await db.doc(path).delete(); if (pend[path] === data) delete pend[path]; pendAll(); } catch (e) { fail = e && e.code === 'invalid_argument' ? 'You do not have permission to save here' : 'Saving failed'; break; } }
+    busy = false; note();
+  }
+  function note() {
+    const n = Object.keys(pend).length, late = mode === 'db' && !loaded();
+    $('note').innerHTML = mode === 'wait' ? '<div class="in wide">Connecting to the database…</div>' : mode === 'local' ? '<div class="in wide warn">What you fill in is saved in this browser only. Nothing is sent anywhere.</div>' : fail ? `<div class="in wide err">${fail}. Your answers are saved in the browser. <button class="lnk" id="again">Try again</button></div>` : late ? '<div class="in wide">Loading…</div>' : n > 0 && !busy ? '<div class="in wide">Saving…</div>' : '';
+    if ($('again')) $('again').onclick = flush;
+  }
+  const loaded = () => mode === 'local' || ['people', 'makers', 'offers', 'fake'].every(k => got[k]);
+  function setFake(d) { fake = d && Number.isInteger(d.seed) && d.each > 0 ? { seed: d.seed, each: Math.min(40, d.each | 0) } : null; fakes = fake ? QS.couples(fake.each, fake.seed) : []; }
+  const FM = { fm1: { name: 'Sample matchmaker 1', phone: '', comm: [], fake: true }, fm2: { name: 'Sample matchmaker 2', phone: '', comm: [], fake: true } };
+  const clean = (id, p) => { const a = {}; for (const q of D.LIST) { const v = p.answers && p.answers[q.id]; if (Number.isInteger(v) && v >= 0 && v < q.o.length) a[q.id] = v; } return { id, name: String(p.name || 'No name').slice(0, 80), contact: String(p.contact || '').slice(0, 120), gender: p.gender === 'f' ? 'f' : 'm', profile: p.profile && typeof p.profile === 'object' ? p.profile : {}, answers: a, done: !!p.done, i: p.i | 0 }; };
+  let cache = new Map();
+  const all = () => [...Object.entries(people).map(([id, p]) => { const c = cache.get(id); if (c && c.src === p) return c.v; const v = clean(id, p); cache.set(id, { src: p, v }); return v; }), ...fakes.flatMap(c => [c.m, c.w])], who = id => all().find(p => p.id === id), allMakers = () => ({ ...makers, ...(fake ? FM : {}) });
+  const usable = () => all().filter(p => p.done && E.ready(p)), nm = p => `${p.name}${p.profile.age ? ` (${p.profile.age})` : ''}`;
+  const load = () => { const n = {}; for (const o of Object.values(offers)) if (o.maker && OPEN.includes(o.st)) n[o.maker] = (n[o.maker] || 0) + 1; return n; };
+  function pickMaker(m, w, n) {
+    const L = Object.entries(allMakers()).filter(([, k]) => !!k.fake === !!m.fake && (!(k.comm || []).length || k.comm.includes(m.profile.community) || k.comm.includes(w.profile.community)));
+    L.sort((a, b) => (n[a[0]] || 0) - (n[b[0]] || 0) || (a[0] < b[0] ? -1 : 1)); if (!L.length) return null; n[L[0][0]] = (n[L[0][0]] || 0) + 1; return L[0][0];
+  }
+  function dispatch() {
+    if (!loaded()) return 0; const P = usable(), ids = Object.fromEntries(all().map(p => [p.id, p])), next = {}, used = {}, off = new Set(), mk = allMakers(); let ch = false, add = 0;
+    for (const [k, o] of Object.entries(offers)) { const [m, w] = k.split('~'); if (!ids[m] || !ids[w] || (ids[m].fake && o.v !== D.v)) { ch = true; continue; } next[k] = o; if (o.st === 'yes') { off.add(m); off.add(w); } if (OPEN.includes(o.st)) { used[m] = (used[m] || 0) + 1; used[w] = (used[w] || 0) + 1; } }
+    for (const p of E.matchPool(P.filter(p => !off.has(p.id)), CAP, new Set(Object.keys(next)), used).picks) { next[p.m + '~' + p.w] = { st: 'new', maker: null, v: D.v, at: Date.now() }; ch = true; add++; }
+    offers = next; const n = load(); for (const k in next) { const o = next[k], [m, w] = k.split('~'); if (OPEN.includes(o.st) && (!o.maker || !mk[o.maker])) { const id = pickMaker(ids[m], ids[w], n); if (id !== (o.maker || null)) { next[k] = { ...o, maker: id }; ch = true; } } }
+    if (ch) put('state/offers', { list: next }); return add;
+  }
+  const changed = () => { if (mode === 'db') { if (!loaded()) return note(); dispatch(); note(); } if (tab !== 'quiz' && !(document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName) && app.contains(document.activeElement))) draw(); };
+  const NQ = D.Q.length, fresh = () => ({ id: uid(), name: '', contact: '', gender: null, profile: {}, answers: {}, i: 0, done: false }); let me = null, tab = 'quiz', errs = false, showWhy = ls.get('mqen-why') !== false, timer = 0, open = new Set(), filt = '', flash = '';
+  const f = () => me.gender === 'f', T = s => D.T(s, f()), keep = () => { ls.set('mqen-me', me); window.claude?.hot?.snapshot(() => ({ me, tab })); };
+  const saveMe = now => { keep(); clearTimeout(timer); const go = () => put('people/' + me.id, { name: me.name, contact: me.contact, gender: me.gender, profile: me.profile, answers: me.answers, i: me.i, done: me.done, at: Date.now() }); if (me.name && me.gender) now ? go() : (timer = setTimeout(go, 900)); };
+  const step = i => { me.i = i; errs = false; saveMe(true); draw(); scrollTo(0, 0); const h = app.querySelector('h1'); h && h.focus({ preventScroll: true }); };
+  const cards = p => D.CARD.filter(q => q.page === p && (!q.only || q.only === me.gender)), pill = (q, [v, t]) => { const x = me.profile[q.id]; return `<button data-f="${q.id}" data-v="${v}" aria-pressed="${Array.isArray(x) ? x.includes(v) : x === v}">${esc(T(t))}</button>`; };
+  function quiz() {
+    if (!me) me = fresh(); if (me.i && !me.gender) me.i = 0; if (!D.FACTS && (me.i === 1 || me.i === 2)) me.i = 3; const i = me.i;
+    if (i === 0 && !D.FACTS) {
+      app.innerHTML = `<div class="in"><h1 tabindex="-1">The Matching Questionnaire</h1><p>${NQ} short questions about what you are looking for in a spouse. Choose one answer for each. It takes about 7 minutes.</p><p>There is no right answer. Several sound good? Choose the one that matters most to you.</p><p><b>Tap to start:</b></p><div class="row"><button class="btn" data-g="m">I am a man</button><button class="btn" data-g="f">I am a woman</button></div><p></p></div>`;
+      app.querySelectorAll('[data-g]').forEach(b => (b.onclick = () => { const g = b.dataset.g, w = g === 'f' ? 'Woman' : 'Man'; if (!me.name || /^(Man|Woman) \d+$/.test(me.name) && !me.name.startsWith(w)) me.name = w + ' ' + (1 + Math.max(0, ...Object.values(people).map(p => Number((String(p.name).match(new RegExp('^' + w + ' (\\d+)$')) || [])[1]) || 0))); me.gender = g; step(3); })); return;
+    }
+    if (i === 0) {
+      app.innerHTML = `<div class="in"><h1 tabindex="-1">The Matching Questionnaire</h1><p>${NQ} short questions about what you are looking for in a spouse. Choose one answer for each. It takes about 7 minutes.</p><p>There is no right answer. Several sound good? Choose the one that matters most to you.</p><label for="nm">Name<input id="nm" value="${esc(me.name)}" autocomplete="off"></label><label for="ct">Phone or email, optional<input id="ct" value="${esc(me.contact)}" autocomplete="off"></label><div class="chips" role="group" aria-label="Gender"><button data-g="m" aria-pressed="${me.gender === 'm'}">Man</button><button data-g="f" aria-pressed="${me.gender === 'f'}">Woman</button></div><p class="err" id="er" role="alert"></p><button class="btn" id="nx">Start</button></div>`;
+      $('nm').oninput = e => { me.name = e.target.value; keep(); }; $('ct').oninput = e => { me.contact = e.target.value; keep(); };
+      app.querySelectorAll('[data-g]').forEach(b => (b.onclick = () => { me.gender = b.dataset.g; if (f()) delete me.profile.kohen; keep(); app.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+      $('nx').onclick = () => { me.name = me.name.trim(); if (!me.name || !me.gender) return ($('er').textContent = !me.name ? 'Please write a name.' : 'Please choose man or woman.'); step(1); }; return;
+    }
+    const head = `<div class="in top"><button class="lnk" id="bk">Back</button><div class="bar"><i style="width:${(Math.max(0, i - 2) / NQ) * 100}%"></i></div><span class="mut">${i < 3 ? 'Details' : i > NQ + 2 ? 'Done' : `${i - 2} of ${NQ}`}</span></div>`;
+    if (i < 3) {
+      if (i === 2) for (const q of cards(2)) if (q.own && !me.profile[q.id]) me.profile[q.id] = [me.profile[q.own]]; const bad = E.missing(me), C = cards(i), num = C.filter(q => q.type === 'number'), er = q => (errs && bad.includes(q.id) ? ` <span class="err">${q.type === 'number' ? (q.id === 'ageMax' && me.profile.ageMin > me.profile.ageMax ? 'Must be above the first age' : 'Age between 18 and 99') : 'Missing answer'}</span>` : '');
+      app.innerHTML = head + `<div class="in"><h1 tabindex="-1">${i === 1 ? 'A few details about you' : 'Whom should we suggest?'}</h1><p class="mut">${i === 1 ? 'The details are used only to filter. They do not change the score.' : 'Anyone who does not fit what you mark here will not be suggested.'}</p><div class="two">${num.map(q => `<label for="n_${q.id}">${T(q.text)}${er(q)}<input id="n_${q.id}" type="number" inputmode="numeric" data-n="${q.id}" value="${me.profile[q.id] ?? ''}"></label>`).join('')}</div>${C.filter(q => q.type !== 'number').map(q => `<h3>${esc(T(q.text))}${q.type === 'many' ? ' <span class="mut">several allowed</span>' : ''}${er(q)}</h3><div class="chips" role="group">${q.opts.map(o => pill(q, o)).join('')}</div>`).join('')}<button class="btn" id="nx">Continue</button><p></p></div>`;
+      app.querySelectorAll('[data-n]').forEach(x => (x.oninput = () => { me.profile[x.dataset.n] = x.value === '' ? null : Number(x.value); keep(); }));
+      app.querySelectorAll('[data-f]').forEach(b => (b.onclick = () => { const q = D.CARD.find(c => c.id === b.dataset.f), v = b.dataset.v; if (q.type === 'one') { const dep = D.CARD.find(c => c.own === q.id); if (dep && me.profile[q.id] !== v) delete me.profile[dep.id]; me.profile[q.id] = v; } else { const a = [...(me.profile[q.id] || [])], k = a.indexOf(v); k >= 0 ? a.splice(k, 1) : a.push(v); me.profile[q.id] = a; } saveMe(); draw(); app.querySelector(`[data-f="${q.id}"][data-v="${v}"]`).focus({ preventScroll: true }); }));
+      $('nx').onclick = () => { const b = E.missing(me); if (C.some(q => b.includes(q.id))) { errs = true; draw(); app.querySelector('.err').scrollIntoView({ block: 'center' }); } else step(i + 1); };
+    } else if (i <= NQ + 2) {
+      const q = D.Q[i - 3], v = me.answers[q.id], ord = D.order(me.id, q), src = E.sources(q).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.at}`).join('<br>');
+      app.innerHTML = head + `<div class="in"><h1 class="say" tabindex="-1" id="qt">${esc(T(q.t))}</h1><div class="opts" role="radiogroup" aria-labelledby="qt">${ord.map(k => `<button role="radio" data-s="${k}" aria-checked="${v === k}">${esc(T(q.o[k].t))}</button>`).join('')}</div>${v != null ? `<div class="row" style="justify-content:center"><button class="btn" id="nx">${i === NQ + 2 ? 'Finish' : 'Continue'}</button></div>` : ''}</div>
+        <section class="why"><div class="in">${showWhy ? `<h2>What does this question check?</h2><p>${esc(q.why)}</p><dl><dt>What each answer adds</dt><dd><table>${ord.map(k => `<tr><td>${esc(T(q.o[k].t))}</td><td>${esc(E.tags(q.o[k]))}</td></tr>`).join('')}</table></dd><dt>Where it enters the score</dt><dd>${where(q)}</dd><dt>Source of the question</dt><dd>${src}<br>${esc(q.from)} The wording and answers here are our own.</dd></dl><button class="lnk" id="wy">Hide explanations</button>` : '<button class="lnk" id="wy">Show the explanation and source</button>'}</div></section>`;
+      let lock = false; app.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { if (lock) return; lock = true; me.answers[q.id] = Number(b.dataset.s); app.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-checked', x === b)); keep(); setTimeout(() => me && me.i === i && tab === 'quiz' && step(i + 1), 260); }; });
+      app.querySelector('.opts').onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; const L = [...app.querySelectorAll('[data-s]')], x = L[L.indexOf(document.activeElement) + d]; if (x) x.focus(); e.preventDefault(); };
+      if ($('nx')) $('nx').onclick = () => step(i + 1); $('wy').onclick = () => { showWhy = !showWhy; ls.set('mqen-why', showWhy); draw(); };
+    } else {
+      const miss = D.Q.findIndex(q => me.answers[q.id] == null), c = E.missing(me); if (c.length) { errs = true; me.i = cards(1).some(q => c.includes(q.id)) ? 1 : 2; return quiz(); } if (miss >= 0) { me.i = miss + 3; return quiz(); }
+      if (!me.done) { me.done = true; saveMe(true); if (loaded()) dispatch(); }
+      app.innerHTML = head + `<div class="in"><h1 tabindex="-1">Done, thank you ${esc(me.name)}</h1><h2>Your results</h2><p>${mode === 'db' ? 'Your answers are saved in the database.' : 'Your answers are saved in this browser only.'}</p>${prof(clean(me.id, me))}<div class="row"><button class="btn" id="nw">New person</button><button class="btn q" id="of">To proposals</button></div><p></p></div>`;
+      $('nw').onclick = () => { me = fresh(); keep(); draw(); scrollTo(0, 0); }; $('of').onclick = () => go('offers');
+    }
+    $('bk').onclick = () => step(i > NQ + 2 ? NQ + 2 : i === 3 && !D.FACTS ? 0 : i - 1);
+  }
+  const where = q => E.topics(q).map(k => `${E.M[k][0]}: ${E.M[k][1]} points out of 100`).join('. ') + '.';
+  function prof(p) {
+    const r = E.read(p), t = r.t, g = p.gender === 'f' ? 1 : 0, N = E.NAMES;
+    const line = (l, v) => `<tr><td>${l}</td><td class="num"><bdi>${Math.round(v * 100)}%</bdi></td></tr>`;
+    const dist = (o, name) => E.sorted(o).map(k => line(name(k), o[k])).join(''), two = (v, hi, lo) => line(hi, Math.round(v * 100) / 100) + line(lo, (100 - Math.round(v * 100)) / 100), she = x => (g ? x.replace('him', 'her') : x), cap = x => x[0].toUpperCase() + x.slice(1);
+    const S = [
+      ['MBTI', `<bdi>${r.letters}</bdi>${r.letters.includes('?') ? ' (question mark: in the middle between the two letters)' : ''}`, two(t.ei, 'E, energy from people', 'I, energy from quiet') + two(t.sn, 'S, details', 'N, ideas') + two(t.ft, 'F, feeling', 'T, logic') + two(t.jp, 'J, order and plan', 'P, flexibility')],
+      ['Enneagram', `${r.type}, ${E.TNAME[r.type]}`, dist(r.ennea, k => `${k}, ${E.TNAME[k]}`)],
+      ['Instincts', N.i[E.top(r.inst)], dist(r.inst, k => N.i[k])],
+      ['Closeness and space (attachment)', cap(E.STY[r.style][g]), line('Need for closeness', t.anx) + line('Need for space', t.avo)],
+      ['What helps on a hard day', she(N.n[E.top(r.need)]), dist(r.need, k => she(N.n[k]))],
+      ['Love languages', N.l[E.top(r.lneed)], dist(r.lneed, k => N.l[k])],
+      ['Life goals', N.t[E.top(r.goals)], dist(r.goals, k => N.t[k])],
+      ['The six axes', E.AX[E.top(r.axes)], dist(r.axes, k => E.AX[k])],
+      ['Action style', N.k[E.top(r.act)], dist(r.act, k => N.k[k])],
+      ['Arguments', t.now >= .5 ? 'Talk right away' : 'Wait and calm down', two(t.now, 'Talk right away', 'Wait and calm down') + two(t.direct, 'Direct speech', 'Gentle speech')],
+      ['Needed after an argument', E.REPN[E.top(r.rep)], dist(r.rep, k => E.REPN[k])],
+      ['Sensitive spots', E.top({ 'Criticism': t.critic, 'Lack of attention': t.unseen, 'A raised voice': t.loud }), line('Sensitivity to criticism', t.critic) + line('Sensitivity to lack of attention', t.unseen) + line('Sensitivity to a raised voice', t.loud)],
+      ['Money', t.save >= .6 ? 'Tends to save' : t.save <= .4 ? 'Tends to enjoy money' : 'In the middle', two(t.save, 'Saving', 'Enjoying money')],
+      ['Commitment', t.commit >= .5 ? 'Stability' : 'Renewal', two(t.commit, 'Stability', 'Renewal')],
+      [g ? 'What she looks for in a husband' : 'What he looks for in a wife', E.sorted(r.want).slice(0, 2).map(k => E.QN[k][g ? 1 : 2]).join(', '), dist(r.want, k => E.QN[k][g ? 1 : 2])],
+      [g ? 'How she comes across in the answers' : 'How he comes across in the answers', E.sorted(r.qual).slice(0, 2).map(k => E.QN[k][g ? 2 : 1]).join(', '), E.sorted(r.qual).map(k => line(E.QN[k][g ? 2 : 1], r.qual[k])).join('')],
+    ];
+    return `<p class="mut">This is an estimate from answers about what you look for, not a diagnosis. Tap an area to see all the detail.</p>${S.map(x => `<details><summary><b>${x[0]}</b><span>${x[1]}</span></summary><div class="bd"><table>${x[2]}</table></div></details>`).join('')}${r.doubt ? `<p class="warn">Note: ${r.doubt}. So no proposals are sent for this person.</p>` : ''}`;
+  }
+  const go = t => { tab = t; flash = ''; if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t); draw(); scrollTo(0, 0); };
+  const pair = (m, w) => { const x = E.explain(m, w), ks = Object.keys(E.M); return `${x.guards.length ? `<p class="warn">Note: ${x.guards.join('. ')}.</p>` : ''}<table class="m">${ks.map(k => `<tr class="${x.good.includes(k) ? 'hi' : x.effort.includes(k) ? 'lo' : ''}"><td><b>${E.M[k][0]}</b>${esc(x.say[k])}</td><td class="num"><bdi>${(x.parts[k] * E.M[k][1]).toFixed(1)} / ${E.M[k][1]}</bdi></td></tr>`).join('')}</table>`; };
+  const letter = (m, w, k) => { const x = E.explain(m, w), n = a => a.slice(0, 4).map(z => E.M[z][0]).join(', '), lab = (p, id) => { const q = D.CARD.find(c => c.id === id), o = q.opts.find(z => z[0] === p.profile[id]); return o ? D.T(o[1], p.gender === 'f') : ''; }, line = p => `${[nm(p), lab(p, 'status'), lab(p, 'community')].filter(Boolean).join(', ')}${p.contact ? `. Contact: ${p.contact}` : ''}`; return `Hello ${k ? k.name : ''}, there is a new match proposal.\n\nHim: ${line(m)}\nHer: ${line(w)}\n\nMatch score: ${x.shown} out of 100 (${BN[x.band]})${x.good.length ? `\nStrong: ${n(x.good)}` : ''}${x.effort.length ? `\nWill need effort: ${n(x.effort)}` : ''}${x.guards.length ? `\nNote: ${x.guards.join('. ')}` : ''}`; };
+  const wa = (k, t) => { let n = String((k && k.phone) || '').replace(/\D/g, ''); if (n.startsWith('0')) n = '972' + n.slice(1); return `https://wa.me/${n}?text=${encodeURIComponent(t)}`; };
+  const sure = (b, fn) => { if (b.dataset.sure) fn(); else { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; } };
+  const waitMsg = () => (mode === 'wait' || !loaded() ? '<p>Loading…</p>' : '');
+  function offersTab() {
+    const mk = allMakers(), L = Object.entries(offers).map(([k, o]) => { const [m, w] = k.split('~').map(who); return m && w && E.ready(m) && E.ready(w) ? { k, o, m, w, s: E.score(m, w) } : null; }).filter(Boolean).filter(x => !filt || (filt === '-' ? !x.o.maker : x.o.maker === filt)).sort((a, b) => (b.o.st === 'new') - (a.o.st === 'new') || b.s.total - a.s.total);
+    app.innerHTML = `<div class="in wide"><h1 tabindex="-1">Proposals for matchmakers</h1><p>Everyone who finished the questionnaire is checked against everyone else. Proposals scoring ${E.BANDS.check} or more arrive here by themselves and are shared among the matchmakers. Each person has up to ${CAP} open proposals.</p>${waitMsg()}<div class="row"><select id="fl" aria-label="Matchmaker"><option value="">All matchmakers</option>${Object.entries(mk).map(([id, k]) => `<option value="${esc(id)}" ${filt === id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}<option value="-" ${filt === '-' ? 'selected' : ''}>No matchmaker</option></select><span class="mut">${L.length} proposals</span></div>${!Object.keys(mk).length && L.length ? '<p class="warn">There are no matchmakers yet. After you add one, the proposals will go to them.</p>' : ''}${L.map(x => `<details data-k="${esc(x.k)}" ${open.has(x.k) ? 'open' : ''}><summary><b>${esc(nm(x.m))} and ${esc(nm(x.w))}</b>${x.m.fake ? '<span class="mut">made up</span>' : ''}<span class="mut">${esc(x.o.maker && mk[x.o.maker] ? mk[x.o.maker].name : 'No matchmaker')}</span><span>${ST[x.o.st] || ''}</span><span class="${x.s.band === 'strong' ? 'ok' : 'warn'}">${BN[x.s.band]}</span><span class="sc">${x.s.shown}</span></summary><div class="bd"></div></details>`).join('') || (loaded() ? '<p>No proposals yet. At least one man and one woman who finished the questionnaire and suit each other are needed.</p>' : '')}<p></p></div>`;
+    $('fl').onchange = e => { filt = e.target.value; e.target.blur(); draw(); };
+    app.querySelectorAll('details[data-k]').forEach(d => { const x = L.find(z => z.k === d.dataset.k), body = d.querySelector('.bd'), set = v => { put('state/offers', { list: { ...offers, [x.k]: { ...offers[x.k], ...v } } }); dispatch(); draw(); };
+      const fill = () => { if (body.innerHTML) return; const k = mk[x.o.maker], t = letter(x.m, x.w, k); body.innerHTML = `<div class="row"><a class="btn s" target="_blank" rel="noopener" href="${esc(wa(k, t))}">Send on WhatsApp</a><button class="btn q s" data-c>Copy the message</button><select data-m aria-label="Matchmaker"><option value="">No matchmaker</option>${Object.entries(mk).filter(([, z]) => !!z.fake === !!x.m.fake).map(([id, z]) => `<option value="${esc(id)}" ${id === x.o.maker ? 'selected' : ''}>${esc(z.name)}</option>`).join('')}</select><select data-t aria-label="Status">${Object.entries(ST).map(([v, l]) => `<option value="${v}" ${v === x.o.st ? 'selected' : ''}>${l}</option>`).join('')}</select></div>${pair(x.m, x.w)}`;
+        body.querySelector('a').onclick = () => { if (x.o.st === 'new') setTimeout(() => set({ st: 'sent' }), 300); }; body.querySelector('[data-c]').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (_) { const a = document.createElement('textarea'); a.rows = 8; a.style.width = '100%'; a.value = t; b.replaceWith(a); a.select(); } };
+        body.querySelector('[data-m]').onchange = e => { const v = e.target.value || null; e.target.blur(); set({ maker: v }); }; body.querySelector('[data-t]').onchange = e => { const v = e.target.value; e.target.blur(); set({ st: v }); }; };
+      if (d.open) fill(); d.ontoggle = () => { d.open ? (open.add(x.k), fill()) : open.delete(x.k); }; });
+  }
+  function peopleTab() {
+    const P = all(), real = P.filter(p => !p.fake), fk = P.filter(p => p.fake), U = usable(), no = E.matchPool(U, CAP).why, one = p => { const n = Object.keys(p.answers).length, y = no[p.id]; return `<details data-p="${esc(p.id)}" ${open.has(p.id) ? 'open' : ''}><summary><b>${esc(nm(p))}</b><span class="mut">${p.gender === 'f' ? 'Woman' : 'Man'}</span><span class="${p.done ? 'ok' : 'warn'}">${p.done && y ? `${y.good} suitable` : p.done ? 'Needs checking' : `${n} of ${NQ} answers`}</span></summary><div class="bd"></div></details>`; };
+    app.innerHTML = `<div class="in wide"><h1 tabindex="-1">People</h1><div class="row"><button class="btn" id="np">Fill in for a new person</button></div>${waitMsg()}<h2>Registered (${real.length})</h2>${real.map(one).join('') || (loaded() ? '<p>No one has filled it in yet. Fill it in on the "Questionnaire" tab.</p>' : '')}${fk.length ? `<h2>Made up (${fk.length})</h2>${fk.map(one).join('')}` : ''}<p></p></div>`;
+    $('np').onclick = () => { if (me && me.name && me.gender && !me.done) { clearTimeout(timer); saveMe(true); } me = fresh(); keep(); go('quiz'); };
+    app.querySelectorAll('details[data-p]').forEach(d => { const p = P.find(z => z.id === d.dataset.p), body = d.querySelector('.bd'); const fill = () => { if (body.innerHTML) return; const full = E.validAnswers(p.answers), y = no[p.id], top = full ? P.filter(o => o.gender !== p.gender && !!o.fake === !!p.fake && E.validAnswers(o.answers)).map(o => ({ o, s: E.score(p, o), b: E.ready(p) && E.ready(o) ? E.blocks(p, o) : ['Missing details'] })).sort((a, b) => b.s.total - a.s.total).slice(0, 5) : [];
+        body.innerHTML = `${p.contact ? `<p>Contact: ${esc(p.contact)}</p>` : ''}${full ? prof(p) : ''}${top.length ? `<h3>Highest scores</h3><table>${top.map(z => `<tr><td>${esc(nm(z.o))}${z.o.couple && z.o.couple === p.couple ? ' <span class="ok">original partner</span>' : ''}</td><td class="mut">${z.b.length ? 'Not suitable: ' + z.b.join(', ') : D.FACTS ? 'Details fit' : ''}</td><td class="num">${z.s.shown}</td></tr>`).join('')}</table>` : ''}${y && !y.good ? `<p class="mut">No proposals because: ${y.passed ? 'scores are low' : Object.entries(y.blocked).sort((a, b) => b[1] - a[1]).slice(0, 3).map(z => z[0]).join(', ') || 'no candidates yet'}.</p>` : ''}${p.fake ? '' : '<div class="row"><button class="btn q s" data-e>Edit or continue</button><button class="btn q s" data-d>Delete</button></div>'}`;
+        if (p.fake) return; body.querySelector('[data-e]').onclick = () => { me = JSON.parse(JSON.stringify(p)); const k = D.Q.findIndex(q => me.answers[q.id] == null); me.i = E.missing(me).length ? 1 : k >= 0 ? k + 3 : 1; me.done = false; keep(); go('quiz'); }; body.querySelector('[data-d]').onclick = e => sure(e.target, () => { clearTimeout(timer); if (me && me.id === p.id) { me = fresh(); keep(); } put('people/' + p.id, null); dispatch(); draw(); }); };
+      if (d.open) fill(); d.ontoggle = () => { d.open ? (open.add(p.id), fill()) : open.delete(p.id); }; });
+  }
+  let nk = { name: '', phone: '', comm: [] };
+  function makersTab() {
+    const C = D.CARD.find(q => q.id === 'community').opts, n = load(), mk = allMakers();
+    app.innerHTML = `<div class="in"><h1 tabindex="-1">Matchmakers</h1><p>A new proposal goes to the matchmaker with the fewest open proposals among those who work with that community.</p>${waitMsg()}${Object.keys(mk).length ? `<table>${Object.entries(mk).map(([id, k]) => `<tr><td><b>${esc(k.name)}</b><br><span class="mut">${esc(k.phone || 'No phone')} · ${(k.comm || []).length ? C.filter(c => k.comm.includes(c[0])).map(c => c[1]).join(', ') : 'All communities'}</span></td><td class="num">${n[id] || 0} open</td><td><button class="btn q s" data-o="${esc(id)}">Their proposals</button> ${k.fake ? '' : `<button class="btn q s" data-x="${esc(id)}">Delete</button>`}</td></tr>`).join('')}</table>` : ''}
+      <h2>Add a matchmaker</h2><label for="kn">Name<input id="kn" value="${esc(nk.name)}" autocomplete="off"></label><label for="kp">WhatsApp phone<input id="kp" type="tel" inputmode="tel" value="${esc(nk.phone)}" autocomplete="off"></label><h3>With which communities? <span class="mut">none marked: all</span></h3><div class="chips">${C.map(c => `<button data-q="${c[0]}" aria-pressed="${nk.comm.includes(c[0])}">${c[1]}</button>`).join('')}</div><p class="err" id="er" role="alert"></p><button class="btn" id="ad">Add</button><p></p></div>`;
+    $('kn').oninput = e => (nk.name = e.target.value); $('kp').oninput = e => (nk.phone = e.target.value);
+    app.querySelectorAll('[data-q]').forEach(b => (b.onclick = () => { const k = nk.comm.indexOf(b.dataset.q); k >= 0 ? nk.comm.splice(k, 1) : nk.comm.push(b.dataset.q); b.setAttribute('aria-pressed', k < 0); }));
+    $('ad').onclick = () => { const d = nk.phone.replace(/\D/g, ''); if (!nk.name.trim()) return ($('er').textContent = 'Please write a name.'); if (nk.phone.trim() && (d.length < 9 || d.length > 15)) return ($('er').textContent = 'The phone number does not look right.'); put('makers/' + uid(), { name: nk.name.trim().slice(0, 80), phone: nk.phone.trim(), comm: nk.comm }); nk = { name: '', phone: '', comm: [] }; dispatch(); draw(); };
+    app.querySelectorAll('[data-o]').forEach(b => (b.onclick = () => { filt = b.dataset.o; go('offers'); })); app.querySelectorAll('[data-x]').forEach(b => (b.onclick = () => sure(b, () => { put('makers/' + b.dataset.x, null); dispatch(); draw(); })));
+  }
+  let pm = '', pw = '';
+  function testTab() {
+    const P = all().filter(p => E.validAnswers(p.answers)), men = P.filter(p => p.gender === 'm'), wom = P.filter(p => p.gender === 'f'), R = fakes.length ? QS.report(fakes) : null, pc = v => Math.round(v * 100) + '%', KN = { good: 'Good couples', random: 'Random couples', hard: 'Hard couples' }, op = (L, v) => `<option value="">Choose</option>${L.map(p => `<option value="${esc(p.id)}" ${p.id === v ? 'selected' : ''}>${esc(nm(p))}</option>`).join('')}`;
+    const got = R ? fakes.filter(c => c.kind === 'good' && offers[c.m.id + '~' + c.w.id]).length : 0;
+    app.innerHTML = `<div class="in wide"><h1 tabindex="-1">Test on made-up couples</h1><p>The system invents 120 people with a known character, and they answer the questionnaire. 20 couples suit each other by character, 20 are random and 20 do not suit. Then the system computes a score from the answers only, without seeing the character.</p>${waitMsg()}<div class="row">${fake ? '<button class="btn" id="sd">60 other couples</button><button class="btn q" id="cl">Delete the made-up couples</button>' : `<button class="btn" id="sd" ${loaded() ? '' : 'disabled'}>Add 60 made-up couples</button>`}</div>
+      ${R ? `<div class="big"><div><b>${pc(R.win)}</b>of comparisons: a good couple scored above a hard one</div><div><b>${got} of ${fake.each}</b>good couples were proposed to each other</div></div><table><tr><th>Type</th><th>Average score</th><th>Partner ranks above</th></tr>${Object.keys(KN).map(k => `<tr><td>${KN[k]}</td><td class="num">${R.avg[k].toFixed(0)}</td><td>${pc(R.beat[k])} of candidates</td></tr>`).join('')}</table><p class="mut" style="margin-top:12px">50% is the same as guessing. The people here choose answers by the logic of the questionnaire, so this checks that the calculation works. Only real people will show whether it is right.</p>` : ''}
+      <h2>Compare two people</h2><div class="row"><select id="pm" aria-label="Man">${op(men, pm)}</select><select id="pw" aria-label="Woman">${op(wom, pw)}</select></div><div id="pr"></div><p></p></div>`;
+    $('sd').onclick = () => { put('state/fake', { seed: Math.floor(Math.random() * 1e6), each: 20 }); offers = Object.fromEntries(Object.entries(offers).filter(([k]) => !who(k.split('~')[0])?.fake)); put('state/offers', { list: offers }); dispatch(); draw(); };
+    if ($('cl')) $('cl').onclick = () => { put('state/fake', { seed: 0, each: 0 }); dispatch(); draw(); };
+    const show = () => { const m = who(pm), w = who(pw); $('pr').innerHTML = m && w ? `<p><b style="font-size:34px">${E.score(m, w).shown}</b> out of 100. ${BN[E.score(m, w).band]}.</p>${E.ready(m) && E.ready(w) && E.blocks(m, w).length ? `<p class="warn">Will not be proposed to each other because of: ${E.blocks(m, w).join(', ')}.</p>` : ''}${pair(m, w)}` : ''; }; $('pm').onchange = e => { pm = e.target.value; show(); }; $('pw').onchange = e => { pw = e.target.value; show(); }; show();
+  }
+  const HOW = {"attach":"Each person has a closeness score and a space score. The big problem is when one needs a lot of closeness and the other a lot of space. 60% of this topic is that gap, 25% the need for space of both and 15% the need for closeness of both.","wants":"Each asked for traits. The other side is not asked about its own traits; they are calculated from that person's profile. For example calm: Enneagram type 9 or 5, and little need to be soothed. The one who receives less decides two thirds.","needs":"We check what each needs on a hard day, and what the other gives. What a person gives is calculated from their own need (40%), their Enneagram type (35%) and F or T (25%). The one who receives less decides two thirds.","ennea":"Four questions split the nine types into three groups, each time differently, and one question gives a sentence to each type. Together one type comes out, even if one answer did not fit. Every pair of types has a score: 1 complementary, 0.65 depends, 0.3 harder.","instinct":"Each person has a split between three instincts. The same strong instinct in both raises the score, a different one lowers it.","mbti":"We compare each letter. The same side raises, different sides lower, and someone in the middle changes nothing. S/N is worth 35%, F/T and J/P 25% each, and E/I 15%.","heat":"40% pace: talk right away or wait. 30% style: direct or gentle. 30% the way of making up.","love":"We check which love each needs, and what the other gives. What a person gives is calculated from their own language (60%) and their Enneagram type (40%).","mission":"Each person has a split between six goals. The same goals raise the score.","money":"We compare how much each tends to save. If both like to spend, a little more is taken off.","sore":"We check whether the other side may press on a painful spot: criticism, lack of attention or a raised voice.","axes":"Every pair of axes has a score, as in the Enneagram.","commit":"How much each leans on loyalty and good daily life, versus excitement and renewal.","action":"Every pair of styles has a score. For example, one who checks and one who organizes complete each other."};
+  function howTab() { app.innerHTML = `<div class="in"><h1 tabindex="-1">How it is calculated</h1><p>We do not ask people who they are. We ask what they want from a spouse, and learn their character from that. Each answer gives points to several signs, and a profile is built from them. Then two profiles are compared on ${Object.keys(E.M).length} topics. Together 100 points, and 50 is an average random couple.</p>${Object.keys(E.M).map(k => `<h2>${E.M[k][0]}: ${E.M[k][1]} points</h2><p>${HOW[k]}</p><table>${D.LIST.filter(q => E.topics(q).includes(k)).map(q => `<tr><td><b>${esc(D.T(q.t, false))}</b><br><span class="mut">${esc(q.why)}</span></td></tr>`).join('')}</table>`).join('')}<p></p></div>`; }
+
+  function draw() { $('nav').innerHTML = Object.entries(TABS).map(([k, t]) => `<button data-t="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t}</button>`).join(''); $('nav').querySelectorAll('button').forEach(b => (b.onclick = () => go(b.dataset.t))); ({ quiz, people: peopleTab, offers: offersTab, makers: makersTab, test: testTab, how: howTab })[tab](); note(); }
+  const fromHash = () => { const h = location.hash.slice(1); if (TABS[h] && h !== tab) { tab = h; draw(); } }; addEventListener('hashchange', fromHash);
+  function goLocal() { mode = 'local'; people = local.people; makers = local.makers; offers = local.offers; setFake(local.fake); dispatch(); draw(); }
+  async function connect() {
+    if (!window.claude?.use) return goLocal(); try { db = await window.claude.use('db'); } catch (e) { db = null; } if (!db) return goLocal(); mode = 'db'; note(); flush();
+    const sub = (ref, k, fn) => ref.onSnapshot(s => { fn(s); if (!s.metadata.fromCache) got[k] = true; changed(); }, () => { fail = 'Loading from the database failed'; note(); }), col = (s, c) => { const o = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); for (const p in pend) { const [a, id] = p.split('/'); if (a === c) pend[p] ? (o[id] = pend[p]) : delete o[id]; } return o; };
+    sub(db.collection('people'), 'people', s => (people = col(s, 'people'))); sub(db.collection('makers'), 'makers', s => (makers = col(s, 'makers')));
+    sub(db.doc('state/offers'), 'offers', s => { if (!pend['state/offers']) { const x = s.exists && s.data().list; offers = x && typeof x === 'object' ? { ...x } : {}; } }); sub(db.doc('state/fake'), 'fake', s => { if (!pend['state/fake']) { const x = s.exists ? s.data() : null; if (!fake || !x || x.seed !== fake.seed || x.each !== fake.each) setFake(x); } });
+    setTimeout(() => { if (!loaded()) { fail = 'The database is not responding right now'; note(); } }, 12000);
+  }
+  function boot(d) { const x = (d && d.me) || ls.get('mqen-me'); if (x && x.answers && x.profile && x.id) { const n = x.name || ''; me = { ...clean(x.id, x), name: n, gender: x.gender || null, i: Math.max(0, Math.min(NQ + 3, x.i | 0)) }; } if (d && TABS[d.tab]) tab = d.tab; const h = location.hash.slice(1); if (TABS[h]) tab = h; draw(); connect(); }
+  window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+
+</script></body></html>
